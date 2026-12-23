@@ -21,12 +21,12 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/mathdiscoveries/degree2-rademacher-chaos-kurtosis-bound/blob/d89f52d0b40dc8bbbd858049043b57b271b1cfe9/paper/degree2-rademacher-chaos-kurtosis-bound-2026-12-23.pdf",
+      "identifier": "https://doi.org/10.5281/zenodo.25212333",
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "https://doi.org/10.5281/zenodo.25212333",
+      "identifier": "https://github.com/mathdiscoveries/degree2-rademacher-chaos-kurtosis-bound/blob/d89f52d0b40dc8bbbd858049043b57b271b1cfe9/paper/degree2-rademacher-chaos-kurtosis-bound-2026-12-23.pdf",
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint"
     },
