@@ -1,0 +1,248 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "complete_graph_exact_kurtosis_n2_to_n7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gaussian_strictly_exceeds_rademacher_n3_to_25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "decoupled_degree_penalty_fails_m2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "structured_n4_graphs_exact_sos",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seeded_72_rational_matrices_n2_to_n7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box1_verbatim_checks",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "kurtosis_table": "$2$ & $1$ ($1.000$) & $9$ ($9.000$) & $8$ ($8.000$) & $14.000$ \\\\\n$3$ & $7/3$ ($2.333$) & $9$ ($9.000$) & $20/3$ ($6.667$) & $12.667$ \\\\\n$4$ & $14/3$ ($4.667$) & $10$ ($10.000$) & $16/3$ ($5.333$) & $10.333$ \\\\\n$5$ & $32/5$ ($6.400$) & $54/5$ ($10.800$) & $22/5$ ($4.400$) & $8.600$ \\\\\n$6$ & $23/3$ ($7.667$) & $57/5$ ($11.400$) & $56/15$ ($3.733$) & $7.333$ \\\\\n$7$ & $181/21$ ($8.619$) & $83/7$ ($11.857$) & $68/21$ ($3.238$) & $6.381$ \\\\\n$10$ & $469/45$ ($10.422$) & $191/15$ ($12.733$) & $104/45$ ($2.311$) & $4.578$ \\\\\n$20$ & $1202/95$ ($12.653$) & $1314/95$ ($13.832$) & $112/95$ ($1.179$) & $2.347$ \\\\"
+  },
+  "values": {
+    "c4_kurtosis": {
+      "auxiliary": false,
+      "key": "c4_kurtosis",
+      "note": "Exact kurtosis of cycle C_4 (4)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": null
+    },
+    "gauss_n3": {
+      "auxiliary": false,
+      "key": "gauss_n3",
+      "note": "Exact Gaussian K_3 kurtosis (9)",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": null
+    },
+    "gauss_n4": {
+      "auxiliary": false,
+      "key": "gauss_n4",
+      "note": "Exact Gaussian K_4 kurtosis (10)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": null
+    },
+    "gauss_n5": {
+      "auxiliary": false,
+      "key": "gauss_n5",
+      "note": "Exact Gaussian K_5 kurtosis (54/5)",
+      "ratio": null,
+      "raw": "54/5",
+      "tex": "54/5",
+      "word": null
+    },
+    "k13_kurtosis": {
+      "auxiliary": false,
+      "key": "k13_kurtosis",
+      "note": "Exact kurtosis of star K_{1,3} (7/3)",
+      "ratio": null,
+      "raw": "7/3",
+      "tex": "7/3",
+      "word": null
+    },
+    "k4e_kurtosis": {
+      "auxiliary": false,
+      "key": "k4e_kurtosis",
+      "note": "Exact kurtosis of diamond K_4 - e (89/25)",
+      "ratio": null,
+      "raw": "89/25",
+      "tex": "89/25",
+      "word": null
+    },
+    "k4e_kurtosis_dec": {
+      "auxiliary": false,
+      "key": "k4e_kurtosis_dec",
+      "note": "Decimal kurtosis of diamond K_4 - e (3.56)",
+      "ratio": null,
+      "raw": "3.56",
+      "tex": "3.56",
+      "word": null
+    },
+    "kn_checked_max_n": {
+      "auxiliary": false,
+      "key": "kn_checked_max_n",
+      "note": "Max n for exact 2^n cube enumeration",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "kurtosis_n2": {
+      "auxiliary": false,
+      "key": "kurtosis_n2",
+      "note": "Exact K_2 kurtosis (1)",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": null
+    },
+    "kurtosis_n3": {
+      "auxiliary": false,
+      "key": "kurtosis_n3",
+      "note": "Exact K_3 kurtosis (7/3)",
+      "ratio": null,
+      "raw": "7/3",
+      "tex": "7/3",
+      "word": null
+    },
+    "kurtosis_n4": {
+      "auxiliary": false,
+      "key": "kurtosis_n4",
+      "note": "Exact K_4 kurtosis (14/3)",
+      "ratio": null,
+      "raw": "14/3",
+      "tex": "14/3",
+      "word": null
+    },
+    "kurtosis_n5": {
+      "auxiliary": false,
+      "key": "kurtosis_n5",
+      "note": "Exact K_5 kurtosis (32/5)",
+      "ratio": null,
+      "raw": "32/5",
+      "tex": "32/5",
+      "word": null
+    },
+    "kurtosis_n6": {
+      "auxiliary": false,
+      "key": "kurtosis_n6",
+      "note": "Exact K_6 kurtosis (23/3)",
+      "ratio": null,
+      "raw": "23/3",
+      "tex": "23/3",
+      "word": null
+    },
+    "kurtosis_n7": {
+      "auxiliary": false,
+      "key": "kurtosis_n7",
+      "note": "Exact K_7 kurtosis (181/21)",
+      "ratio": null,
+      "raw": "181/21",
+      "tex": "181/21",
+      "word": null
+    },
+    "m2_decoupled_lhs": {
+      "auxiliary": false,
+      "key": "m2_decoupled_lhs",
+      "note": "Exact decoupled penalty LHS (6D - 4Q_upper = 16) on M_2",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": null
+    },
+    "m2_decoupled_rhs": {
+      "auxiliary": false,
+      "key": "m2_decoupled_rhs",
+      "note": "Exact decoupled target RHS (64/3) on M_2",
+      "ratio": null,
+      "raw": "64/3",
+      "tex": "64/3",
+      "word": null
+    },
+    "m2_kurtosis": {
+      "auxiliary": false,
+      "key": "m2_kurtosis",
+      "note": "Exact kurtosis of M_2 (2)",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": null
+    },
+    "m2_s4_term": {
+      "auxiliary": false,
+      "key": "m2_s4_term",
+      "note": "SOS term 2 on M_2 at n=4 (0)",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "m2_s5_term": {
+      "auxiliary": false,
+      "key": "m2_s5_term",
+      "note": "SOS term 3 on M_2 at n=4 (576)",
+      "ratio": null,
+      "raw": "576",
+      "tex": "576",
+      "word": "five hundred seventy-six"
+    },
+    "m2_s6_term": {
+      "auxiliary": false,
+      "key": "m2_s6_term",
+      "note": "SOS term 1 on M_2 at n=4 (704)",
+      "ratio": null,
+      "raw": "704",
+      "tex": "704",
+      "word": "seven hundred four"
+    },
+    "m2_sos_total": {
+      "auxiliary": false,
+      "key": "m2_sos_total",
+      "note": "Total scaled SOS slack on M_2 at n=4 (1280)",
+      "ratio": null,
+      "raw": "1280",
+      "tex": "1280",
+      "word": "one thousand two hundred eighty"
+    },
+    "p4_kurtosis": {
+      "auxiliary": false,
+      "key": "p4_kurtosis",
+      "note": "Exact kurtosis of path P_4 (7/3)",
+      "ratio": null,
+      "raw": "7/3",
+      "tex": "7/3",
+      "word": null
+    },
+    "random_matrices_checked": {
+      "auxiliary": false,
+      "key": "random_matrices_checked",
+      "note": "Seeded rational hollow symmetric test matrices verified",
+      "ratio": null,
+      "raw": "72",
+      "tex": "72",
+      "word": "seventy-two"
+    }
+  }
+}
