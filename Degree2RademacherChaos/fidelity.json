@@ -1,148 +1,146 @@
 {
-  "target": "Degree2RademacherChaos",
-  "spec_module": "Challenge",
-  "sources_sha256": "e17b58960b2891f9e9245c4158992c8df8a41add46bd0ef72bd096f4797b5d45",
   "schema_version": 2,
   "discipline": "pure-math",
-  "verdict": "PASS",
-  "blocking_reds": 0,
-  "scope": "Statement fidelity for six pure-kernel theorem targets covering the general fourth-moment bound, complete-graph equality, dimensions two and three, a strict scalar comparison and a four-dimensional existential counterexample. Reviewed six public definitions, six affirmative and six negative calibration tests, five required hypothesis witnesses, one ground claim with witness coverage inapplicable, and all ten arithmetic flags.",
+  "sources_sha256": "2fe1309ca626c887bff63d1d95057ee5cc28824dfe73f03683fa46ee48653fc3",
+  "scope": {
+    "axiom_reports": 61,
+    "compared_theorems": 6,
+    "supporting": 55,
+    "note": "Degree2RademacherChaos/Verify.lean runs #print axioms on 61 declarations: the 6 library theorems that prove the statements compared in Challenge.lean and 55 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "claims": [
     {
-      "claim_id": "C01",
       "id": "C01",
+      "claim_id": "C01",
       "informal_statement": "For every integer `n ≥ 2` and every hollow symmetric real matrix `W : Fin n → Fin n → ℝ`, `((n : ℝ) * ((n : ℝ) - 1)) * moment4 W ≤ (15 * (n : ℝ)^2 - 63 * (n : ℝ) + 68) * (moment2 W)^2`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
       "lean_theorem": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le",
       "lean_statement_sha256": "b197aa6a1aea3b294716b22ca21a6d8bebed3b2dcc5c3d33e29f7748e0b71de2",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_le_nonvacuous"
-    },
-    {
-      "claim_id": "C02",
-      "id": "C02",
-      "informal_statement": "For every integer `n ≥ 2`, `completeW n` satisfies `IsHollowSym (completeW n)` and exact equality `((n : ℝ) * ((n : ℝ) - 1)) * moment4 (completeW n) = (15 * (n : ℝ)^2 - 63 * (n : ℝ) + 68) * (moment2 (completeW n))^2`.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_le_nonvacuous",
+      "justification": "The natural dimensions with 2 ≤ n exhaust the stated integers. Lean quantifies over every real W with symmetry and zero diagonal. The uniform moments enter with factors n(n−1) and 15n²−63n+68, with the square on the second moment. No normalization or nonzero assumption excludes W = 0."
+    },
+    {
+      "id": "C02",
+      "claim_id": "C02",
+      "informal_statement": "For every integer `n ≥ 2`, `completeW n` satisfies `IsHollowSym (completeW n)` and exact equality `((n : ℝ) * ((n : ℝ) - 1)) * moment4 (completeW n) = (15 * (n : ℝ)^2 - 63 * (n : ℝ) + 68) * (moment2 (completeW n))^2`.",
       "is_main": true,
       "lean_theorem": "Degree2RademacherChaos.complete_graph_sharp_all_n",
       "lean_statement_sha256": "770de040ae81f9906529f18b9c74de90e6c3dda27d7bf08c56f51a165c985fa6",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.complete_graph_sharp_all_n_nonvacuous"
-    },
-    {
-      "claim_id": "C03",
-      "id": "C03",
-      "informal_statement": "For every hollow symmetric `W : Fin 2 → Fin 2 → ℝ`, `((2 : ℝ) * ((2 : ℝ) - 1)) * moment4 W ≤ (15 * (2 : ℝ)^2 - 63 * (2 : ℝ) + 68) * (moment2 W)^2`.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.complete_graph_sharp_all_n_nonvacuous",
+      "justification": "For every n ≥ 2, completeW n has entries zero on the diagonal and one elsewhere. Lean proves the matrix condition as a conjunct together with the exact product equality. The proof computes the second moment as n(n−1)/2 and the fourth as n(n−1)(15n²−63n+68)/4."
+    },
+    {
+      "id": "C03",
+      "claim_id": "C03",
+      "informal_statement": "For every hollow symmetric `W : Fin 2 → Fin 2 → ℝ`, `((2 : ℝ) * ((2 : ℝ) - 1)) * moment4 W ≤ (15 * (2 : ℝ)^2 - 63 * (2 : ℝ) + 68) * (moment2 W)^2`.",
       "is_main": true,
       "lean_theorem": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2",
       "lean_statement_sha256": "e65dad1eea0d46b196551d4c382c0a86a652ff64d94c0fffbd3afaf4584b1bc0",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n2_nonvacuous"
-    },
-    {
-      "claim_id": "C04",
-      "id": "C04",
-      "informal_statement": "For every hollow symmetric `W : Fin 3 → Fin 3 → ℝ`, `((3 : ℝ) * ((3 : ℝ) - 1)) * moment4 W ≤ (15 * (3 : ℝ)^2 - 63 * (3 : ℝ) + 68) * (moment2 W)^2`.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n2_nonvacuous",
+      "justification": "The matrix ranges over all hollow symmetric real matrices on Fin 2. Both coefficients simplify to 2. For a = W 0 1 the proof computes the moments a² and a⁴, and the exported relation is the requested ≤."
+    },
+    {
+      "id": "C04",
+      "claim_id": "C04",
+      "informal_statement": "For every hollow symmetric `W : Fin 3 → Fin 3 → ℝ`, `((3 : ℝ) * ((3 : ℝ) - 1)) * moment4 W ≤ (15 * (3 : ℝ)^2 - 63 * (3 : ℝ) + 68) * (moment2 W)^2`.",
       "is_main": true,
       "lean_theorem": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3",
       "lean_statement_sha256": "d653f839e9ecc19994d15687e563f7665fc4526b512c795029aacc570b6b161d",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n3_nonvacuous"
-    },
-    {
-      "claim_id": "C05",
-      "id": "C05",
-      "informal_statement": "For every integer `n ≥ 3`, `(15 * (n : ℝ)^2 - 63 * (n : ℝ) + 68) / ((n : ℝ) * ((n : ℝ) - 1)) < (15 * (n : ℝ)^2 - 39 * (n : ℝ) + 36) / ((n : ℝ) * ((n : ℝ) - 1))`.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n3_nonvacuous",
+      "justification": "The same predicate applies to every real matrix on Fin 3. The coefficients simplify to 6 and 14. For upper entries a, b, c the proof expresses 14 M₂² − 6 M₄ as four times the sum of the squared pairwise differences of a², b² and c²."
+    },
+    {
+      "id": "C05",
+      "claim_id": "C05",
+      "informal_statement": "For every integer `n ≥ 3`, `(15 * (n : ℝ)^2 - 63 * (n : ℝ) + 68) / ((n : ℝ) * ((n : ℝ) - 1)) < (15 * (n : ℝ)^2 - 39 * (n : ℝ) + 36) / ((n : ℝ) * ((n : ℝ) - 1))`.",
       "is_main": true,
       "lean_theorem": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
       "lean_statement_sha256": "9cceb98cbe8d84886c6a7dd73017268ff2d5afded139577bc4fe4053a416dcdb",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.gaussian_chaos_exceeds_all_n_ge_3_nonvacuous"
-    },
-    {
-      "claim_id": "C06",
-      "id": "C06",
-      "informal_statement": "Closed (zero-binder) proposition: there exists a hollow symmetric `W : Fin 4 → Fin 4 → ℝ` with upper-triangle square sum `A = 2` satisfying `6 * ∑_j (∑_i W_{ij}²)^2 - 4 * ∑_{i < j} W_{ij}^4 < ((24 * 4 - 32) / (4 * 3)) * A^2`.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.gaussian_chaos_exceeds_all_n_ge_3_nonvacuous",
+      "justification": "The hypothesis 3 ≤ n covers precisely the stated integers. Lean compares the indicated real fractions strictly, with right numerator minus left numerator equal to 24n−32 and common denominator n(n−1) positive. The claim requires only the scalar comparison."
+    },
+    {
+      "id": "C06",
+      "claim_id": "C06",
+      "informal_statement": "Closed (zero-binder) proposition: there exists a hollow symmetric `W : Fin 4 → Fin 4 → ℝ` with upper-triangle square sum `A = 2` satisfying `6 * ∑_j (∑_i W_{ij}²)^2 - 4 * ∑_{i < j} W_{ij}^4 < ((24 * 4 - 32) / (4 * 3)) * A^2`.",
       "is_main": true,
       "lean_theorem": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
       "lean_statement_sha256": "3f0f6f323274fecee7137a3e18a978cbc635545c0c2a39479ad13b84e78034d3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "justification": "The proposition has no outer parameters. A single existential W on Fin 4 satisfies symmetry, zero diagonal, A = 2 and the strict inequality. The square and fourth-power sums over edges use i < j, while each column includes all rows. The proof takes the matching {0,1}, {2,3}, yielding 16 < 64/3."
     }
   ],
-  "external_hypotheses": [],
-  "open_problems": [],
   "footgun_signoffs": [
     {
       "declaration": "Degree2RademacherChaos.complete_graph_sharp_all_n",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "In the equality for completeW n, n is cast to ℝ before subtracting 1 or forming 15n² − 63n. For n ≥ 2 the left coefficient is positive. At n = 2 the real intermediate −66 is retained, giving −66 + 68 = 2 on the right."
+      "justification": "The equality for completeW casts n to ℝ before subtracting 1 and before forming 15n²−63n+68. Both differences are real even at n = 2."
     },
     {
       "declaration": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The explicit real 4 in 24 · 4 − 32 fixes real division. The denominator 4 · 3 = 12 is positive. Thus the coefficient is 64/12 = 16/3 and multiplying by the square of A = 2 gives 64/3."
+      "justification": "The explicit real 4 fixes real division. The denominator 4·3 is 12, so the factor is 64/12 = 16/3 and multiplication by A² gives 64/3."
     },
     {
       "declaration": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "W has real entries, so the full column sums of squares, their squares and the upper-triangle fourth powers are real. The difference 6 Σⱼ dⱼ² − 4 Σ_{i<j} Wᵢⱼ⁴ uses real subtraction. The separate coefficient numerator 24 · (4 : ℝ) − 32 is also real and equals 64."
+      "justification": "Both weighted sums use real entries of W. Their difference is real, as is the subtraction of 32 in the numerator with the explicit real 4."
     },
     {
       "declaration": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "For arbitrary W the dimension is natural only as an index size and in the lower bound. The casts precede subtraction in both (n : ℝ) − 1 and 15n² − 63n. The former is at least 1 and the latter may be negative before adding 68, as real subtraction permits."
+      "justification": "The dimension is cast to ℝ before subtraction in n−1 and in 15n²−63n. The latter can be negative and is preserved before adding 68."
     },
     {
       "declaration": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The explicit real 2 gives 2(2 − 1) = 2. In the polynomial the real difference 60 − 126 is −66, so the coefficient after adding 68 is 2. Truncation would incorrectly give 68."
+      "justification": "The real numeral 2 fixes the arithmetic on both sides. In particular 60−126 = −66 in ℝ, giving 2 after addition of 68."
     },
     {
       "declaration": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "The real literal 3 yields 3(3 − 1) = 6. The polynomial evaluates in ℝ as (135 − 189) + 68 = −54 + 68 = 14. No intermediate difference is clipped to zero."
+      "justification": "The numeral 3 is real in the products and polynomial. In ℝ, 135−189 = −54, so the final coefficient is 14."
     },
     {
       "declaration": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Both fractions divide in ℝ by the same x(x − 1), where x is the real cast of n ≥ 3. This product is at least 6. Multiplying through preserves the strict inequality and leaves a positive numerator gap 24x − 32."
+      "justification": "Both divisions are in ℝ. For n ≥ 3 the common denominator n(n−1) is at least 6. The proof establishes positivity in hden before comparison."
     },
     {
       "declaration": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Both denominators subtract 1 after casting n to ℝ. Both numerators subtract real multiples of that cast. At n = 3 the intermediate differences are −54 and 18, producing 14 and 54 after addition, with the negative intermediate preserved."
+      "justification": "Both denominators subtract 1 after casting n to ℝ. Each polynomial subtraction is also real, preserving the numerator difference 24n−32."
     },
     {
       "declaration": "Degree2RademacherChaos.moment2",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The base (2 : ℝ) is positive, so its natural power is nonzero even at n = 0, when it is 1. The real reciprocal weights all 2ⁿ squared evaluations equally and the weights sum to 1."
+      "justification": "The reciprocal in the second moment has real denominator 2^n, which is positive for every natural n and equals 1 at n = 0. It weights the full sum of squares."
     },
     {
       "declaration": "Degree2RademacherChaos.moment4",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The factor 1 / (2 : ℝ)^n multiplies the entire sum of fourth powers. For every natural n the denominator is the positive cardinality of the assignment space cast to ℝ, including the single empty assignment at n = 0. It is independent of W even when W vanishes."
+      "justification": "The fourth moment averages the fourth powers using real division by 2^n. This is the positive cardinality of the entire Boolean cube, including the singleton cube at n = 0."
     }
-  ]
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": []
 }

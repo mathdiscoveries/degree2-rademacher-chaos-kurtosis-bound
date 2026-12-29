@@ -1,7 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "Degree2RademacherChaos/Verify.lean",
-  "print_axioms_statements": 61,
+  "declarations_verified": 61,
+  "axioms_stdout_sha256": "7566e405891404e8464e1fdf93b9d8d59853a881754a0dcc8745aa78a93711a3",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -148,18 +149,482 @@
     },
     "errors": []
   },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "Degree2RademacherChaos.sign": "Bool → Real",
+      "Degree2RademacherChaos.IsHollowSym": "{n : Nat} → (Fin n → Fin n → Real) → Prop",
+      "Degree2RademacherChaos.chaos2": "{n : Nat} → (Fin n → Fin n → Real) → (Fin n → Bool) → Real",
+      "Degree2RademacherChaos.moment2": "{n : Nat} → (Fin n → Fin n → Real) → Real",
+      "Degree2RademacherChaos.moment4": "{n : Nat} → (Fin n → Fin n → Real) → Real",
+      "Degree2RademacherChaos.completeW": "(n : Nat) → Fin n → Fin n → Real",
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (W : Fin n → Fin n → Real),       Degree2RademacherChaos.IsHollowSym W →         Real.instLE.le           (instHMul.hMul (instHMul.hMul n.cast (instHSub.hSub n.cast 1)) (Degree2RademacherChaos.moment4 W))           (instHMul.hMul             (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow n.cast 2)) (instHMul.hMul 63 n.cast)) 68)             (instHPow.hPow (Degree2RademacherChaos.moment2 W) 2))",
+      "Degree2RademacherChaos.complete_graph_sharp_all_n": "∀ (n : Nat),   instLENat.le 2 n →     And (Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.completeW n))       (Eq         (instHMul.hMul (instHMul.hMul n.cast (instHSub.hSub n.cast 1))           (Degree2RademacherChaos.moment4 (Degree2RademacherChaos.completeW n)))         (instHMul.hMul           (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow n.cast 2)) (instHMul.hMul 63 n.cast)) 68)           (instHPow.hPow (Degree2RademacherChaos.moment2 (Degree2RademacherChaos.completeW n)) 2)))",
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": "∀ (W : Fin 2 → Fin 2 → Real),   Degree2RademacherChaos.IsHollowSym W →     Real.instLE.le (instHMul.hMul (instHMul.hMul 2 (instHSub.hSub 2 1)) (Degree2RademacherChaos.moment4 W))       (instHMul.hMul (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow 2 2)) (instHMul.hMul 63 2)) 68)         (instHPow.hPow (Degree2RademacherChaos.moment2 W) 2))",
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": "∀ (W : Fin 3 → Fin 3 → Real),   Degree2RademacherChaos.IsHollowSym W →     Real.instLE.le (instHMul.hMul (instHMul.hMul 3 (instHSub.hSub 3 1)) (Degree2RademacherChaos.moment4 W))       (instHMul.hMul (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow 3 2)) (instHMul.hMul 63 3)) 68)         (instHPow.hPow (Degree2RademacherChaos.moment2 W) 2))",
+      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": "∀ (n : Nat),   instLENat.le 3 n →     Real.instLT.lt       (instHDiv.hDiv         (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow n.cast 2)) (instHMul.hMul 63 n.cast)) 68)         (instHMul.hMul n.cast (instHSub.hSub n.cast 1)))       (instHDiv.hDiv         (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow n.cast 2)) (instHMul.hMul 39 n.cast)) 36)         (instHMul.hMul n.cast (instHSub.hSub n.cast 1)))",
+      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": "Exists fun W =>   And (Degree2RademacherChaos.IsHollowSym W)     (And (Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => ite (instLTFin.lt i j) (instHPow.hPow (W i j) 2) 0) 2)       (Real.instLT.lt         (instHSub.hSub           (instHMul.hMul 6             (Finset.univ.sum fun j => instHPow.hPow (Finset.univ.sum fun i => instHPow.hPow (W i j) 2) 2))           (instHMul.hMul 4             (Finset.univ.sum fun i => Finset.univ.sum fun j => ite (instLTFin.lt i j) (instHPow.hPow (W i j) 4) 0)))         (instHMul.hMul (instHDiv.hDiv (instHSub.hSub (instHMul.hMul 24 4) 32) (instHMul.hMul 4 3))           (instHPow.hPow             (Finset.univ.sum fun i => Finset.univ.sum fun j => ite (instLTFin.lt i j) (instHPow.hPow (W i j) 2) 0) 2))))",
+      "Degree2RademacherChaos.Internal.chaos2_cons": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real) (b : Bool) (ε : Fin n → Bool),   Eq (Degree2RademacherChaos.chaos2 W (Fin.cons b ε))     (instHAdd.hAdd (Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.peelW W) ε)       (instHMul.hMul (Degree2RademacherChaos.sign b)         (Degree2RademacherChaos.Internal.linForm (Degree2RademacherChaos.Internal.peelV W) ε)))",
+      "Degree2RademacherChaos.Internal.chaos2_dropW_flip": "∀ {n : Nat} (W : Fin n → Fin n → Real) (a : Fin n) (ε : Fin n → Bool),   Eq     (Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.dropW a W)       (Degree2RademacherChaos.Internal.flipAt a ε))     (Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.dropW a W) ε)",
+      "Degree2RademacherChaos.Internal.chaos2_sign_pair_avg": "∀ (n : Nat) (V : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym V →     ∀ (c b : Fin n),       Eq         (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))           (Finset.univ.sum fun ε =>             instHMul.hMul (Degree2RademacherChaos.chaos2 V ε)               (instHMul.hMul (Degree2RademacherChaos.sign (ε c)) (Degree2RademacherChaos.sign (ε b)))))         (ite (Eq c b) 0 (V c b))",
+      "Degree2RademacherChaos.Internal.chaos2_split_vertex": "∀ {n : Nat} (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (a : Fin n) (ε : Fin n → Bool),       Eq (Degree2RademacherChaos.chaos2 W ε)         (instHAdd.hAdd (Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.dropW a W) ε)           (instHMul.hMul (Degree2RademacherChaos.sign (ε a)) (Degree2RademacherChaos.Internal.linForm (W a) ε)))",
+      "Degree2RademacherChaos.Internal.chaos2_sq_expand": "∀ {n : Nat} (W : Fin n → Fin n → Real) (ε : Fin n → Bool),   Eq (instHPow.hPow (Degree2RademacherChaos.chaos2 W ε) 2)     (Finset.univ.sum fun i =>       Finset.univ.sum fun j =>         Finset.univ.sum fun k =>           Finset.univ.sum fun l =>             ite (And (instLTFin.lt i j) (instLTFin.lt k l))               (instHMul.hMul (instHMul.hMul (W i j) (W k l))                 (instHMul.hMul                   (instHMul.hMul (instHMul.hMul (Degree2RademacherChaos.sign (ε i)) (Degree2RademacherChaos.sign (ε j)))                     (Degree2RademacherChaos.sign (ε k)))                   (Degree2RademacherChaos.sign (ε l))))               0)",
+      "Degree2RademacherChaos.Internal.chaos2_sq_sign_offdiag": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (a b : Fin n),       Ne a b →         Eq           (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))             (Finset.univ.sum fun ε =>               instHMul.hMul (instHPow.hPow (Degree2RademacherChaos.chaos2 W ε) 2)                 (instHMul.hMul (Degree2RademacherChaos.sign (ε a)) (Degree2RademacherChaos.sign (ε b)))))           (instHMul.hMul 2 (Finset.univ.sum fun c => instHMul.hMul (W a c) (W c b)))",
+      "Degree2RademacherChaos.Internal.chaos2_sq_sign_pair": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (a b : Fin n),       Eq         (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))           (Finset.univ.sum fun ε =>             instHMul.hMul (instHPow.hPow (Degree2RademacherChaos.chaos2 W ε) 2)               (instHMul.hMul (Degree2RademacherChaos.sign (ε a)) (Degree2RademacherChaos.sign (ε b)))))         (ite (Eq a b)           (instHMul.hMul (1 / 2) (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2))           (instHMul.hMul 2 (Finset.univ.sum fun c => instHMul.hMul (W a c) (W c b))))",
+      "Degree2RademacherChaos.Internal.chaos2_term_mul": "∀ {n : Nat} (W : Fin n → Fin n → Real) (ε : Fin n → Bool) (i j k l : Fin n),   Eq     (instHMul.hMul       (ite (instLTFin.lt i j)         (instHMul.hMul (instHMul.hMul (W i j) (Degree2RademacherChaos.sign (ε i))) (Degree2RademacherChaos.sign (ε j)))         0)       (ite (instLTFin.lt k l)         (instHMul.hMul (instHMul.hMul (W k l) (Degree2RademacherChaos.sign (ε k))) (Degree2RademacherChaos.sign (ε l)))         0))     (ite (And (instLTFin.lt i j) (instLTFin.lt k l))       (instHMul.hMul (instHMul.hMul (W i j) (W k l))         (instHMul.hMul           (instHMul.hMul (instHMul.hMul (Degree2RademacherChaos.sign (ε i)) (Degree2RademacherChaos.sign (ε j)))             (Degree2RademacherChaos.sign (ε k)))           (Degree2RademacherChaos.sign (ε l))))       0)",
+      "Degree2RademacherChaos.Internal.cube_avg_one": "∀ (n : Nat), Eq (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n)) (Finset.univ.sum fun _ε => 1)) 1",
+      "Degree2RademacherChaos.Internal.cube_norm_succ": "∀ (n : Nat),   Eq (instHDiv.hDiv 1 (instHPow.hPow 2 (instHAdd.hAdd n 1)))     (instHMul.hMul (1 / 2) (instHDiv.hDiv 1 (instHPow.hPow 2 n)))",
+      "Degree2RademacherChaos.Internal.cube_sum_cons": "∀ {n : Nat} (g : (Fin (instHAdd.hAdd n 1) → Bool) → Real),   Eq (Finset.univ.sum fun ε => g ε)     (instHAdd.hAdd (Finset.univ.sum fun ε => g (Fin.cons Bool.true ε))       (Finset.univ.sum fun ε => g (Fin.cons Bool.false ε)))",
+      "Degree2RademacherChaos.Internal.cube_sum_succ": "∀ {n : Nat} (g : (Fin (instHAdd.hAdd n 1) → Bool) → Real),   Eq (Finset.univ.sum fun ε => g ε)     (instHAdd.hAdd (Finset.univ.sum fun ε => g (Fin.cons Bool.true ε))       (Finset.univ.sum fun ε => g (Fin.cons Bool.false ε)))",
+      "Degree2RademacherChaos.Internal.dropW_hollowSym": "∀ {n : Nat} {W : Fin n → Fin n → Real},   Degree2RademacherChaos.IsHollowSym W →     ∀ (a : Fin n), Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.Internal.dropW a W)",
+      "Degree2RademacherChaos.Internal.flipAt_flipAt": "∀ {n : Nat} (p : Fin n) (ε : Fin n → Bool),   Eq (Degree2RademacherChaos.Internal.flipAt p (Degree2RademacherChaos.Internal.flipAt p ε)) ε",
+      "Degree2RademacherChaos.Internal.hollow_four_index_sos_bound": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Real.instLE.le       (instHAdd.hAdd         (Finset.univ.sum fun i =>           Finset.univ.sum fun k =>             ite (Eq i k) 0 (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2))         (instHMul.hMul 3 (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)))       (instHAdd.hAdd (instHPow.hPow (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)         (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4))",
+      "Degree2RademacherChaos.Internal.hollow_moment2_eq": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Degree2RademacherChaos.moment2 W)       (instHMul.hMul (1 / 2) (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2))",
+      "Degree2RademacherChaos.Internal.hollow_moment4_eq": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Degree2RademacherChaos.moment4 W)       (instHAdd.hAdd         (instHAdd.hAdd           (instHMul.hMul (3 / 4)             (instHPow.hPow (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2))           (instHMul.hMul 2 (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4)))         (instHMul.hMul 3           (instHSub.hSub             (Finset.univ.sum fun i =>               Finset.univ.sum fun k =>                 ite (Eq i k) 0 (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2))             (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2))))",
+      "Degree2RademacherChaos.Internal.hollow_offdiag_cauchy_schwarz": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (W : Fin n → Fin n → Real),       Degree2RademacherChaos.IsHollowSym W →         Real.instLE.le           (Finset.univ.sum fun i =>             Finset.univ.sum fun k =>               ite (Eq i k) 0 (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2))           (instHMul.hMul (instHSub.hSub n.cast 2)             (instHSub.hSub (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)               (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4)))",
+      "Degree2RademacherChaos.Internal.hollow_pair_cauchy_schwarz": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (i k : Fin n),       Ne i k →         Real.instLE.le (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2)           (instHMul.hMul (instHSub.hSub (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) (instHPow.hPow (W i k) 2))             (instHSub.hSub (Finset.univ.sum fun j => instHPow.hPow (W k j) 2) (instHPow.hPow (W i k) 2)))",
+      "Degree2RademacherChaos.Internal.hollow_quartic_cauchy_schwarz": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Real.instLE.le (instHPow.hPow (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)       (instHMul.hMul (instHMul.hMul n.cast (instHSub.hSub n.cast 1))         (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4))",
+      "Degree2RademacherChaos.Internal.hollow_sum_sq_eq_two_upper": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2)       (instHMul.hMul 2         (Finset.univ.sum fun i => Finset.univ.sum fun j => ite (instLTFin.lt i j) (instHPow.hPow (W i j) 2) 0))",
+      "Degree2RademacherChaos.Internal.hollow_sum_sq_mul_col": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq       (Finset.univ.sum fun i =>         Finset.univ.sum fun k =>           instHMul.hMul (instHPow.hPow (W i k) 2) (Finset.univ.sum fun j => instHPow.hPow (W k j) 2))       (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)",
+      "Degree2RademacherChaos.Internal.hollow_sum_sq_mul_row": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Eq     (Finset.univ.sum fun i =>       Finset.univ.sum fun k =>         instHMul.hMul (instHPow.hPow (W i k) 2) (Finset.univ.sum fun j => instHPow.hPow (W i j) 2))     (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)",
+      "Degree2RademacherChaos.Internal.linForm_cons": "∀ {n : Nat} (v : Fin (instHAdd.hAdd n 1) → Real) (b : Bool) (ε : Fin n → Bool),   Eq (Degree2RademacherChaos.Internal.linForm v (Fin.cons b ε))     (instHAdd.hAdd (instHMul.hMul (v 0) (Degree2RademacherChaos.sign b))       (Degree2RademacherChaos.Internal.linForm (fun i => v i.succ) ε))",
+      "Degree2RademacherChaos.Internal.linForm_flip_of_zero": "∀ {n : Nat} (v : Fin n → Real) (a : Fin n),   Eq (v a) 0 →     ∀ (ε : Fin n → Bool),       Eq (Degree2RademacherChaos.Internal.linForm v (Degree2RademacherChaos.Internal.flipAt a ε))         (Degree2RademacherChaos.Internal.linForm v ε)",
+      "Degree2RademacherChaos.Internal.linForm_moment4": "∀ {n : Nat} (v : Fin n → Real),   Eq     (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))       (Finset.univ.sum fun ε => instHPow.hPow (Degree2RademacherChaos.Internal.linForm v ε) 4))     (instHSub.hSub (instHMul.hMul 3 (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (v a) 2) 2))       (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (v a) 4)))",
+      "Degree2RademacherChaos.Internal.linForm_moments": "∀ (n : Nat) (v : Fin n → Real),   And     (Eq       (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))         (Finset.univ.sum fun ε => instHPow.hPow (Degree2RademacherChaos.Internal.linForm v ε) 2))       (Finset.univ.sum fun a => instHPow.hPow (v a) 2))     (Eq       (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))         (Finset.univ.sum fun ε => instHPow.hPow (Degree2RademacherChaos.Internal.linForm v ε) 4))       (instHSub.hSub (instHMul.hMul 3 (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (v a) 2) 2))         (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (v a) 4))))",
+      "Degree2RademacherChaos.Internal.linSum_cons": "∀ {n : Nat} (v : Fin (instHAdd.hAdd n 1) → Real) (b : Bool) (ε : Fin n → Bool),   Eq (Finset.univ.sum fun i => instHMul.hMul (v i) (Degree2RademacherChaos.sign (Fin.cons b ε i)))     (instHAdd.hAdd (instHMul.hMul (v 0) (Degree2RademacherChaos.sign b))       (Finset.univ.sum fun i => instHMul.hMul (v i.succ) (Degree2RademacherChaos.sign (ε i))))",
+      "Degree2RademacherChaos.Internal.linSum_moment2": "∀ {n : Nat} (v : Fin n → Real),   Eq     (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))       (Finset.univ.sum fun ε =>         instHPow.hPow (Finset.univ.sum fun i => instHMul.hMul (v i) (Degree2RademacherChaos.sign (ε i))) 2))     (Finset.univ.sum fun a => instHPow.hPow (v a) 2)",
+      "Degree2RademacherChaos.Internal.linSum_moment4": "∀ {n : Nat} (v : Fin n → Real),   Eq     (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))       (Finset.univ.sum fun ε =>         instHPow.hPow (Finset.univ.sum fun i => instHMul.hMul (v i) (Degree2RademacherChaos.sign (ε i))) 4))     (instHSub.hSub (instHMul.hMul 3 (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (v a) 2) 2))       (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (v a) 4)))",
+      "Degree2RademacherChaos.Internal.linSum_moments": "∀ (n : Nat) (v : Fin n → Real),   And     (Eq       (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))         (Finset.univ.sum fun ε =>           instHPow.hPow (Finset.univ.sum fun i => instHMul.hMul (v i) (Degree2RademacherChaos.sign (ε i))) 2))       (Finset.univ.sum fun a => instHPow.hPow (v a) 2))     (Eq       (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))         (Finset.univ.sum fun ε =>           instHPow.hPow (Finset.univ.sum fun i => instHMul.hMul (v i) (Degree2RademacherChaos.sign (ε i))) 4))       (instHSub.hSub (instHMul.hMul 3 (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (v a) 2) 2))         (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (v a) 4))))",
+      "Degree2RademacherChaos.Internal.moment2_eq": "∀ {n : Nat} (W : Fin n → Fin n → Real),   Eq (Degree2RademacherChaos.moment2 W)     (Finset.univ.sum fun i => Finset.univ.sum fun j => ite (instLTFin.lt i j) (instHPow.hPow (W i j) 2) 0)",
+      "Degree2RademacherChaos.Internal.moment4_eq_m4form": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Degree2RademacherChaos.moment4 W) (Degree2RademacherChaos.Internal.m4form W)",
+      "Degree2RademacherChaos.Internal.offdiag_pair_cs": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (i k : Fin n),       Ne i k →         Real.instLE.le (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2)           (instHMul.hMul (instHSub.hSub n.cast 2)             (Finset.univ.sum fun j => instHMul.hMul (instHPow.hPow (W i j) 2) (instHPow.hPow (W j k) 2)))",
+      "Degree2RademacherChaos.Internal.offdiag_shift_sq": "∀ {n : Nat} (v : Fin n → Real) (M : Fin n → Fin n → Real),   Eq     (Finset.univ.sum fun i =>       Finset.univ.sum fun k => ite (Eq i k) 0 (instHPow.hPow (instHAdd.hAdd (instHMul.hMul (v i) (v k)) (M i k)) 2))     (instHSub.hSub       (instHAdd.hAdd         (instHAdd.hAdd (Finset.univ.sum fun i => Finset.univ.sum fun k => ite (Eq i k) 0 (instHPow.hPow (M i k) 2))           (instHMul.hMul 2             (Finset.univ.sum fun i =>               Finset.univ.sum fun k => ite (Eq i k) 0 (instHMul.hMul (instHMul.hMul (v i) (v k)) (M i k)))))         (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (v a) 2) 2))       (Finset.univ.sum fun a => instHPow.hPow (v a) 4))",
+      "Degree2RademacherChaos.Internal.offdiag_sq_sum": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq       (Finset.univ.sum fun i =>         Finset.univ.sum fun k =>           ite (Eq i k) 0 (Finset.univ.sum fun j => instHMul.hMul (instHPow.hPow (W i j) 2) (instHPow.hPow (W j k) 2)))       (instHSub.hSub (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)         (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4))",
+      "Degree2RademacherChaos.Internal.offdiag_sum_succ": "∀ {n : Nat} (M : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Eq (Finset.univ.sum fun i => Finset.univ.sum fun k => ite (Eq i k) 0 (instHPow.hPow (M i k) 2))     (instHAdd.hAdd       (instHAdd.hAdd (Finset.univ.sum fun k => instHPow.hPow (M 0 k.succ) 2)         (Finset.univ.sum fun i => instHPow.hPow (M i.succ 0) 2))       (Finset.univ.sum fun i => Finset.univ.sum fun k => ite (Eq i k) 0 (instHPow.hPow (M i.succ k.succ) 2)))",
+      "Degree2RademacherChaos.Internal.peel_D": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd             (Finset.univ.sum fun i =>               instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (Degree2RademacherChaos.Internal.peelW W i j) 2) 2)             (instHMul.hMul 2               (Finset.univ.sum fun a =>                 instHMul.hMul (instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2)                   (Finset.univ.sum fun j => instHPow.hPow (Degree2RademacherChaos.Internal.peelW W a j) 2))))           (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2) 2))         (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 4))",
+      "Degree2RademacherChaos.Internal.peel_O": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq       (Finset.univ.sum fun i =>         Finset.univ.sum fun k =>           ite (Eq i k) 0 (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2))       (instHSub.hSub         (instHAdd.hAdd           (instHAdd.hAdd             (instHAdd.hAdd               (Finset.univ.sum fun i =>                 Finset.univ.sum fun k =>                   ite (Eq i k) 0                     (instHPow.hPow                       (Finset.univ.sum fun j =>                         instHMul.hMul (Degree2RademacherChaos.Internal.peelW W i j)                           (Degree2RademacherChaos.Internal.peelW W j k))                       2))               (instHMul.hMul 2                 (Finset.univ.sum fun i =>                   instHPow.hPow                     (Finset.univ.sum fun j =>                       instHMul.hMul (Degree2RademacherChaos.Internal.peelW W i j)                         (Degree2RademacherChaos.Internal.peelV W j))                     2)))             (instHMul.hMul 2               (Finset.univ.sum fun a =>                 Finset.univ.sum fun b =>                   ite (Eq a b) 0                     (instHMul.hMul                       (instHMul.hMul (Degree2RademacherChaos.Internal.peelV W a)                         (Degree2RademacherChaos.Internal.peelV W b))                       (Finset.univ.sum fun c =>                         instHMul.hMul (Degree2RademacherChaos.Internal.peelW W a c)                           (Degree2RademacherChaos.Internal.peelW W c b))))))           (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2) 2))         (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 4))",
+      "Degree2RademacherChaos.Internal.peel_Q": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4)       (instHAdd.hAdd         (Finset.univ.sum fun i =>           Finset.univ.sum fun j => instHPow.hPow (Degree2RademacherChaos.Internal.peelW W i j) 4)         (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 4)))",
+      "Degree2RademacherChaos.Internal.peel_mixed_moment": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (v : Fin n → Real),       Eq         (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))           (Finset.univ.sum fun ε =>             instHMul.hMul (instHPow.hPow (Degree2RademacherChaos.chaos2 W ε) 2)               (instHPow.hPow (Degree2RademacherChaos.Internal.linForm v ε) 2)))         (instHAdd.hAdd           (instHMul.hMul             (instHMul.hMul (1 / 2) (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2))             (Finset.univ.sum fun a => instHPow.hPow (v a) 2))           (instHMul.hMul 2             (Finset.univ.sum fun a =>               Finset.univ.sum fun b =>                 ite (Eq a b) 0                   (instHMul.hMul (instHMul.hMul (v a) (v b))                     (Finset.univ.sum fun c => instHMul.hMul (W a c) (W c b))))))",
+      "Degree2RademacherChaos.Internal.peel_moment4": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Eq (Degree2RademacherChaos.moment4 W)     (instHAdd.hAdd       (instHAdd.hAdd (Degree2RademacherChaos.moment4 (Degree2RademacherChaos.Internal.peelW W))         (instHMul.hMul 6           (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))             (Finset.univ.sum fun ε =>               instHMul.hMul                 (instHPow.hPow (Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.peelW W) ε) 2)                 (instHPow.hPow (Degree2RademacherChaos.Internal.linForm (Degree2RademacherChaos.Internal.peelV W) ε)                   2)))))       (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))         (Finset.univ.sum fun ε =>           instHPow.hPow (Degree2RademacherChaos.Internal.linForm (Degree2RademacherChaos.Internal.peelV W) ε) 4)))",
+      "Degree2RademacherChaos.Internal.peel_recombine": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Degree2RademacherChaos.Internal.m4form W)       (instHAdd.hAdd         (instHAdd.hAdd (Degree2RademacherChaos.Internal.m4form (Degree2RademacherChaos.Internal.peelW W))           (instHMul.hMul 6             (instHAdd.hAdd               (instHMul.hMul                 (instHMul.hMul (1 / 2)                   (Finset.univ.sum fun i =>                     Finset.univ.sum fun j => instHPow.hPow (Degree2RademacherChaos.Internal.peelW W i j) 2))                 (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2))               (instHMul.hMul 2                 (Finset.univ.sum fun a =>                   Finset.univ.sum fun b =>                     ite (Eq a b) 0                       (instHMul.hMul                         (instHMul.hMul (Degree2RademacherChaos.Internal.peelV W a)                           (Degree2RademacherChaos.Internal.peelV W b))                         (Finset.univ.sum fun c =>                           instHMul.hMul (Degree2RademacherChaos.Internal.peelW W a c)                             (Degree2RademacherChaos.Internal.peelW W c b))))))))         (instHSub.hSub           (instHMul.hMul 3             (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2) 2))           (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 4))))",
+      "Degree2RademacherChaos.Internal.peel_t": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2)       (instHAdd.hAdd         (Finset.univ.sum fun i =>           Finset.univ.sum fun j => instHPow.hPow (Degree2RademacherChaos.Internal.peelW W i j) 2)         (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2)))",
+      "Degree2RademacherChaos.Internal.sign_flipAt": "∀ {n : Nat} (p x : Fin n) (ε : Fin n → Bool),   Eq (Degree2RademacherChaos.sign (Degree2RademacherChaos.Internal.flipAt p ε x))     (ite (Eq x p) (Real.instNeg.neg (Degree2RademacherChaos.sign (ε x))) (Degree2RademacherChaos.sign (ε x)))",
+      "Degree2RademacherChaos.Internal.sum_eq_zero_of_flip_neg": "∀ {n : Nat} (p : Fin n) (F : (Fin n → Bool) → Real),   (∀ (ε : Fin n → Bool), Eq (F (Degree2RademacherChaos.Internal.flipAt p ε)) (Real.instNeg.neg (F ε))) →     Eq (Finset.univ.sum fun ε => F ε) 0",
+      "Degree2RademacherChaos.Internal.sum_sign_four": "∀ {n : Nat} (i j k l : Fin n),   instLTFin.lt i j →     instLTFin.lt k l →       Eq         (Finset.univ.sum fun ε =>           instHMul.hMul             (instHMul.hMul (instHMul.hMul (Degree2RademacherChaos.sign (ε i)) (Degree2RademacherChaos.sign (ε j)))               (Degree2RademacherChaos.sign (ε k)))             (Degree2RademacherChaos.sign (ε l)))         (ite (And (Eq i k) (Eq j l)) (instHPow.hPow 2 n) 0)",
+      "Degree2RademacherChaos.Internal.sum_sq_erase_eq": "∀ (n : Nat) (W : Fin n → Fin n → Real) (i k : Fin n),   Eq (Finset.univ.sum fun j => instHPow.hPow (ite (Eq j k) 0 (W i j)) 2)     (instHSub.hSub (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) (instHPow.hPow (W i k) 2))",
+      "Degree2RademacherChaos.Internal.sym_mulVec_sq_sum": "∀ {n : Nat} (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (v : Fin n → Real),       Eq (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (v j)) 2)         (instHAdd.hAdd           (Finset.univ.sum fun a =>             instHMul.hMul (instHPow.hPow (v a) 2) (Finset.univ.sum fun j => instHPow.hPow (W a j) 2))           (Finset.univ.sum fun a =>             Finset.univ.sum fun b =>               ite (Eq a b) 0                 (instHMul.hMul (instHMul.hMul (v a) (v b)) (Finset.univ.sum fun c => instHMul.hMul (W a c) (W c b)))))"
+    },
+    "verify_axiom_queries_count": 61,
+    "trusted_definition_surface": [
+      "Degree2RademacherChaos.Internal.dropW (Degree2RademacherChaos.Main)",
+      "Degree2RademacherChaos.Internal.flipAt (Degree2RademacherChaos.CubeOrthogonality)",
+      "Degree2RademacherChaos.Internal.linForm (Degree2RademacherChaos.Main)",
+      "Degree2RademacherChaos.Internal.m4form (Degree2RademacherChaos.Main)",
+      "Degree2RademacherChaos.Internal.m4form._proof_1 (Degree2RademacherChaos.Main)",
+      "Degree2RademacherChaos.Internal.m4form._proof_2 (Degree2RademacherChaos.Main)",
+      "Degree2RademacherChaos.Internal.m4form._proof_3 (Degree2RademacherChaos.Main)",
+      "Degree2RademacherChaos.Internal.peelV (Degree2RademacherChaos.Main)",
+      "Degree2RademacherChaos.Internal.peelV._proof_1 (Degree2RademacherChaos.Main)",
+      "Degree2RademacherChaos.Internal.peelW (Degree2RademacherChaos.Main)"
+    ],
+    "custom_definition_count": 10,
+    "spec_comparator_checked": 13,
+    "spec_comparator_theorems_checked": 6,
+    "spec_comparator_definitions_checked": 7,
+    "spec_helpers_compared": [],
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": "∀ (n : ℕ), 2 ≤ n → ∀ (W : Fin n → Fin n → ℝ), Degree2RademacherChaos.IsHollowSym W → ↑n * (↑n - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * ↑n ^ 2 - 63 * ↑n + 68) * Degree2RademacherChaos.moment2 W ^ 2",
+      "Degree2RademacherChaos.complete_graph_sharp_all_n": "∀ (n : ℕ), 2 ≤ n → Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.completeW n) ∧ ↑n * (↑n - 1) * Degree2RademacherChaos.moment4 (Degree2RademacherChaos.completeW n) = (15 * ↑n ^ 2 - 63 * ↑n + 68) * Degree2RademacherChaos.moment2 (Degree2RademacherChaos.completeW n) ^ 2",
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": "∀ (W : Fin 2 → Fin 2 → ℝ), Degree2RademacherChaos.IsHollowSym W → 2 * (2 - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * 2 ^ 2 - 63 * 2 + 68) * Degree2RademacherChaos.moment2 W ^ 2",
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": "∀ (W : Fin 3 → Fin 3 → ℝ), Degree2RademacherChaos.IsHollowSym W → 3 * (3 - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * 3 ^ 2 - 63 * 3 + 68) * Degree2RademacherChaos.moment2 W ^ 2",
+      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": "∀ (n : ℕ), 3 ≤ n → (15 * ↑n ^ 2 - 63 * ↑n + 68) / (↑n * (↑n - 1)) < (15 * ↑n ^ 2 - 39 * ↑n + 36) / (↑n * (↑n - 1))",
+      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": "∃ (W : Fin 4 → Fin 4 → ℝ), Degree2RademacherChaos.IsHollowSym W ∧ (∑ i : Fin 4, ∑ j : Fin 4, if i < j then W i j ^ 2 else 0) = 2 ∧ (6 * ∑ j : Fin 4, (∑ i : Fin 4, W i j ^ 2) ^ 2 - 4 * ∑ i : Fin 4, ∑ j : Fin 4, if i < j then W i j ^ 4 else 0) < (24 * 4 - 32) / (4 * 3) * (∑ i : Fin 4, ∑ j : Fin 4, if i < j then W i j ^ 2 else 0) ^ 2"
+    },
+    "statement_sha256": {
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": "b197aa6a1aea3b294716b22ca21a6d8bebed3b2dcc5c3d33e29f7748e0b71de2",
+      "Degree2RademacherChaos.complete_graph_sharp_all_n": "770de040ae81f9906529f18b9c74de90e6c3dda27d7bf08c56f51a165c985fa6",
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": "e65dad1eea0d46b196551d4c382c0a86a652ff64d94c0fffbd3afaf4584b1bc0",
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": "d653f839e9ecc19994d15687e563f7665fc4526b512c795029aacc570b6b161d",
+      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": "9cceb98cbe8d84886c6a7dd73017268ff2d5afded139577bc4fe4053a416dcdb",
+      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": "3f0f6f323274fecee7137a3e18a978cbc635545c0c2a39479ad13b84e78034d3"
+    },
+    "binders": {
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": 4,
+      "Degree2RademacherChaos.complete_graph_sharp_all_n": 2,
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": 2,
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": 2,
+      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": 2,
+      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": 0
+    },
+    "witness_coverage": {
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": "required",
+      "Degree2RademacherChaos.complete_graph_sharp_all_n": "required",
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": "required",
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": "required",
+      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": "required",
+      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": "inapplicable"
+    },
+    "nonvacuity": {
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": "∃ (n : ℕ) (_ : 2 ≤ n) (W : Fin n → Fin n → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True",
+      "Degree2RademacherChaos.complete_graph_sharp_all_n": "∃ (n : ℕ) (_ : 2 ≤ n), True",
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": "∃ (W : Fin 2 → Fin 2 → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True",
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": "∃ (W : Fin 3 → Fin 3 → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True",
+      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": "∃ (n : ℕ) (_ : 3 ≤ n), True",
+      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": "True"
+    },
+    "witnesses": {
+      "Degree2RademacherChaos.complete_graph_sharp_all_n": [
+        "Degree2RademacherChaos.Sanity.complete_graph_sharp_all_n_nonvacuous"
+      ],
+      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": [],
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": [
+        "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_le_nonvacuous"
+      ],
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": [
+        "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n2_nonvacuous"
+      ],
+      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": [
+        "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n3_nonvacuous"
+      ],
+      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": [
+        "Degree2RademacherChaos.Sanity.gaussian_chaos_exceeds_all_n_ge_3_nonvacuous"
+      ]
+    },
+    "surface": [
+      "Degree2RademacherChaos.moment2",
+      "Degree2RademacherChaos.chaos2",
+      "Degree2RademacherChaos.sign",
+      "Degree2RademacherChaos.moment4",
+      "Degree2RademacherChaos.IsHollowSym",
+      "Degree2RademacherChaos.completeW"
+    ],
+    "domain_model_surface": [
+      "Degree2RademacherChaos.moment2",
+      "Degree2RademacherChaos.chaos2",
+      "Degree2RademacherChaos.sign",
+      "Degree2RademacherChaos.moment4",
+      "Degree2RademacherChaos.IsHollowSym",
+      "Degree2RademacherChaos.completeW"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Degree2RademacherChaos.moment2",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Degree2RademacherChaos.moment4",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "Degree2RademacherChaos.Sanity.complete_graph_sharp_all_n_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Degree2RademacherChaos.IsHollowSym"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n3_nonvacuous",
+        "statement": "∃ (W : Fin 3 → Fin 3 → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Degree2RademacherChaos.IsHollowSym",
+          "Degree2RademacherChaos.completeW"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.isHollowSym_pos",
+        "statement": "Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.completeW 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Degree2RademacherChaos.IsHollowSym"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.isHollowSym_neg",
+        "statement": "¬Degree2RademacherChaos.IsHollowSym fun (x x_1 : Fin 2) => 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Degree2RademacherChaos.moment4",
+          "Degree2RademacherChaos.completeW"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.moment4_pos",
+        "statement": "Degree2RademacherChaos.moment4 (Degree2RademacherChaos.completeW 2) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Degree2RademacherChaos.chaos2",
+          "Degree2RademacherChaos.completeW"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.chaos2_pos",
+        "statement": "(Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.completeW 2) fun (x : Fin 2) => true) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Degree2RademacherChaos.moment2",
+          "Degree2RademacherChaos.completeW"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.moment2_pos",
+        "statement": "Degree2RademacherChaos.moment2 (Degree2RademacherChaos.completeW 2) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Degree2RademacherChaos.completeW"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.completeW_pos",
+        "statement": "Degree2RademacherChaos.completeW 2 0 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Degree2RademacherChaos.completeW"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.completeW_neg",
+        "statement": "Degree2RademacherChaos.completeW 2 0 0 ≠ 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "Degree2RademacherChaos.Sanity.gaussian_chaos_exceeds_all_n_ge_3_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 3 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Degree2RademacherChaos.moment2",
+          "Degree2RademacherChaos.completeW"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.moment2_neg",
+        "statement": "Degree2RademacherChaos.moment2 (Degree2RademacherChaos.completeW 2) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Degree2RademacherChaos.moment4",
+          "Degree2RademacherChaos.completeW"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.moment4_neg",
+        "statement": "Degree2RademacherChaos.moment4 (Degree2RademacherChaos.completeW 2) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Degree2RademacherChaos.sign"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.sign_pos",
+        "statement": "Degree2RademacherChaos.sign true = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Degree2RademacherChaos.sign"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.sign_neg",
+        "statement": "Degree2RademacherChaos.sign false ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Degree2RademacherChaos.IsHollowSym"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n2_nonvacuous",
+        "statement": "∃ (W : Fin 2 → Fin 2 → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Degree2RademacherChaos.IsHollowSym"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_le_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (W : Fin n → Fin n → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Degree2RademacherChaos.chaos2",
+          "Degree2RademacherChaos.completeW"
+        ],
+        "name": "Degree2RademacherChaos.Sanity.chaos2_neg",
+        "statement": "(Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.completeW 2) fun (i : Fin 2) => i == 0) ≠ 1"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "Degree2RademacherChaos.Sanity.chaos2_pos",
+        "Degree2RademacherChaos.Sanity.completeW_pos",
+        "Degree2RademacherChaos.Sanity.isHollowSym_pos",
+        "Degree2RademacherChaos.Sanity.moment2_pos",
+        "Degree2RademacherChaos.Sanity.moment4_pos",
+        "Degree2RademacherChaos.Sanity.sign_pos"
+      ],
+      "negative": [
+        "Degree2RademacherChaos.Sanity.chaos2_neg",
+        "Degree2RademacherChaos.Sanity.completeW_neg",
+        "Degree2RademacherChaos.Sanity.isHollowSym_neg",
+        "Degree2RademacherChaos.Sanity.moment2_neg",
+        "Degree2RademacherChaos.Sanity.moment4_neg",
+        "Degree2RademacherChaos.Sanity.sign_neg"
+      ]
+    }
+  },
   "target": "Degree2RademacherChaos",
   "spec_file": "Challenge.lean",
   "sanity_file": "Degree2RademacherChaos/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "e17b58960b2891f9e9245c4158992c8df8a41add46bd0ef72bd096f4797b5d45",
+  "sources_sha256": "2fe1309ca626c887bff63d1d95057ee5cc28824dfe73f03683fa46ee48653fc3",
   "per_file_sha256": {
     "Degree2RademacherChaos.lean": "0a28337777943fecf3047534e506d7ab38b2ba86173e007eb9d04f71829713aa",
     "Degree2RademacherChaos/CubeOrthogonality.lean": "52474204e0118fc12d17e98d0100004aace124f92f183f375d79cba537f704da",
     "Degree2RademacherChaos/Defs.lean": "66991404f4fd53770ef801fa0c3c23e39022202657b91d674688cbae9c3367a6",
     "Degree2RademacherChaos/LinearMoments.lean": "689d570f1c337f8caa2f9e06dedc6765298e9f9af43ea7532ffd9214007f2c07",
-    "Degree2RademacherChaos/Main.lean": "83708653f6303034f5152e0e98e930ece68b93f9eb787d9c88ef3d37a4774010",
-    "Degree2RademacherChaos/MatrixBounds.lean": "49a60b70fb64dc95286253b1273e3a322c9f6ef37e891ff565bdabfeb6004f92",
+    "Degree2RademacherChaos/Main.lean": "6a3e5d6612e6fc0dc2a7fde83ae165862bddcda40fb2eeea950e754c9717f2d2",
+    "Degree2RademacherChaos/MatrixBounds.lean": "25e246137a5e26b6b0b81432ab814b17a72e268fba4c0cff0bd73bccbc89d8da",
     "Degree2RademacherChaos/Sanity.lean": "9001dbcd0363de59cbaf4f574ea852879b2beea3069b2e1a8b34a2d9a59d8f96",
     "Degree2RademacherChaos/Sharpness.lean": "b9471d08c08b879b097d9a721c56492e29a18ae2446816c6d99b1d08037ea5cb",
     "Degree2RademacherChaos/Verify.lean": "3172f2dbbfd05f7581d33ecf74d514952c150fde044deb4da1a458c2438257fb"
@@ -170,8 +635,8 @@
     "Degree2RademacherChaos/CubeOrthogonality.lean": "52474204e0118fc12d17e98d0100004aace124f92f183f375d79cba537f704da",
     "Degree2RademacherChaos/Defs.lean": "66991404f4fd53770ef801fa0c3c23e39022202657b91d674688cbae9c3367a6",
     "Degree2RademacherChaos/LinearMoments.lean": "689d570f1c337f8caa2f9e06dedc6765298e9f9af43ea7532ffd9214007f2c07",
-    "Degree2RademacherChaos/Main.lean": "83708653f6303034f5152e0e98e930ece68b93f9eb787d9c88ef3d37a4774010",
-    "Degree2RademacherChaos/MatrixBounds.lean": "49a60b70fb64dc95286253b1273e3a322c9f6ef37e891ff565bdabfeb6004f92",
+    "Degree2RademacherChaos/Main.lean": "6a3e5d6612e6fc0dc2a7fde83ae165862bddcda40fb2eeea950e754c9717f2d2",
+    "Degree2RademacherChaos/MatrixBounds.lean": "25e246137a5e26b6b0b81432ab814b17a72e268fba4c0cff0bd73bccbc89d8da",
     "Degree2RademacherChaos/Sharpness.lean": "b9471d08c08b879b097d9a721c56492e29a18ae2446816c6d99b1d08037ea5cb",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "63957f57b124eb706e97d2dcccd41894b5c274fa848a06101659f1114c7f5711"
@@ -674,468 +1139,6 @@
     "positive_tests": 6,
     "negative_tests": 6,
     "errors": []
-  },
-  "declarations_verified": 61,
-  "axioms_stdout_sha256": "7566e405891404e8464e1fdf93b9d8d59853a881754a0dcc8745aa78a93711a3",
-  "kernel_audit": {
-    "ok": true,
-    "theorem_types": {
-      "Degree2RademacherChaos.sign": "Bool → Real",
-      "Degree2RademacherChaos.IsHollowSym": "{n : Nat} → (Fin n → Fin n → Real) → Prop",
-      "Degree2RademacherChaos.chaos2": "{n : Nat} → (Fin n → Fin n → Real) → (Fin n → Bool) → Real",
-      "Degree2RademacherChaos.moment2": "{n : Nat} → (Fin n → Fin n → Real) → Real",
-      "Degree2RademacherChaos.moment4": "{n : Nat} → (Fin n → Fin n → Real) → Real",
-      "Degree2RademacherChaos.completeW": "(n : Nat) → Fin n → Fin n → Real",
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (W : Fin n → Fin n → Real),       Degree2RademacherChaos.IsHollowSym W →         Real.instLE.le           (instHMul.hMul (instHMul.hMul n.cast (instHSub.hSub n.cast 1)) (Degree2RademacherChaos.moment4 W))           (instHMul.hMul             (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow n.cast 2)) (instHMul.hMul 63 n.cast)) 68)             (instHPow.hPow (Degree2RademacherChaos.moment2 W) 2))",
-      "Degree2RademacherChaos.complete_graph_sharp_all_n": "∀ (n : Nat),   instLENat.le 2 n →     And (Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.completeW n))       (Eq         (instHMul.hMul (instHMul.hMul n.cast (instHSub.hSub n.cast 1))           (Degree2RademacherChaos.moment4 (Degree2RademacherChaos.completeW n)))         (instHMul.hMul           (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow n.cast 2)) (instHMul.hMul 63 n.cast)) 68)           (instHPow.hPow (Degree2RademacherChaos.moment2 (Degree2RademacherChaos.completeW n)) 2)))",
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": "∀ (W : Fin 2 → Fin 2 → Real),   Degree2RademacherChaos.IsHollowSym W →     Real.instLE.le (instHMul.hMul (instHMul.hMul 2 (instHSub.hSub 2 1)) (Degree2RademacherChaos.moment4 W))       (instHMul.hMul (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow 2 2)) (instHMul.hMul 63 2)) 68)         (instHPow.hPow (Degree2RademacherChaos.moment2 W) 2))",
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": "∀ (W : Fin 3 → Fin 3 → Real),   Degree2RademacherChaos.IsHollowSym W →     Real.instLE.le (instHMul.hMul (instHMul.hMul 3 (instHSub.hSub 3 1)) (Degree2RademacherChaos.moment4 W))       (instHMul.hMul (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow 3 2)) (instHMul.hMul 63 3)) 68)         (instHPow.hPow (Degree2RademacherChaos.moment2 W) 2))",
-      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": "∀ (n : Nat),   instLENat.le 3 n →     Real.instLT.lt       (instHDiv.hDiv         (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow n.cast 2)) (instHMul.hMul 63 n.cast)) 68)         (instHMul.hMul n.cast (instHSub.hSub n.cast 1)))       (instHDiv.hDiv         (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 15 (instHPow.hPow n.cast 2)) (instHMul.hMul 39 n.cast)) 36)         (instHMul.hMul n.cast (instHSub.hSub n.cast 1)))",
-      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": "Exists fun W =>   And (Degree2RademacherChaos.IsHollowSym W)     (And (Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => ite (instLTFin.lt i j) (instHPow.hPow (W i j) 2) 0) 2)       (Real.instLT.lt         (instHSub.hSub           (instHMul.hMul 6             (Finset.univ.sum fun j => instHPow.hPow (Finset.univ.sum fun i => instHPow.hPow (W i j) 2) 2))           (instHMul.hMul 4             (Finset.univ.sum fun i => Finset.univ.sum fun j => ite (instLTFin.lt i j) (instHPow.hPow (W i j) 4) 0)))         (instHMul.hMul (instHDiv.hDiv (instHSub.hSub (instHMul.hMul 24 4) 32) (instHMul.hMul 4 3))           (instHPow.hPow             (Finset.univ.sum fun i => Finset.univ.sum fun j => ite (instLTFin.lt i j) (instHPow.hPow (W i j) 2) 0) 2))))",
-      "Degree2RademacherChaos.Internal.chaos2_cons": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real) (b : Bool) (ε : Fin n → Bool),   Eq (Degree2RademacherChaos.chaos2 W (Fin.cons b ε))     (instHAdd.hAdd (Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.peelW W) ε)       (instHMul.hMul (Degree2RademacherChaos.sign b)         (Degree2RademacherChaos.Internal.linForm (Degree2RademacherChaos.Internal.peelV W) ε)))",
-      "Degree2RademacherChaos.Internal.chaos2_dropW_flip": "∀ {n : Nat} (W : Fin n → Fin n → Real) (a : Fin n) (ε : Fin n → Bool),   Eq     (Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.dropW a W)       (Degree2RademacherChaos.Internal.flipAt a ε))     (Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.dropW a W) ε)",
-      "Degree2RademacherChaos.Internal.chaos2_sign_pair_avg": "∀ (n : Nat) (V : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym V →     ∀ (c b : Fin n),       Eq         (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))           (Finset.univ.sum fun ε =>             instHMul.hMul (Degree2RademacherChaos.chaos2 V ε)               (instHMul.hMul (Degree2RademacherChaos.sign (ε c)) (Degree2RademacherChaos.sign (ε b)))))         (ite (Eq c b) 0 (V c b))",
-      "Degree2RademacherChaos.Internal.chaos2_split_vertex": "∀ {n : Nat} (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (a : Fin n) (ε : Fin n → Bool),       Eq (Degree2RademacherChaos.chaos2 W ε)         (instHAdd.hAdd (Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.dropW a W) ε)           (instHMul.hMul (Degree2RademacherChaos.sign (ε a)) (Degree2RademacherChaos.Internal.linForm (W a) ε)))",
-      "Degree2RademacherChaos.Internal.chaos2_sq_expand": "∀ {n : Nat} (W : Fin n → Fin n → Real) (ε : Fin n → Bool),   Eq (instHPow.hPow (Degree2RademacherChaos.chaos2 W ε) 2)     (Finset.univ.sum fun i =>       Finset.univ.sum fun j =>         Finset.univ.sum fun k =>           Finset.univ.sum fun l =>             ite (And (instLTFin.lt i j) (instLTFin.lt k l))               (instHMul.hMul (instHMul.hMul (W i j) (W k l))                 (instHMul.hMul                   (instHMul.hMul (instHMul.hMul (Degree2RademacherChaos.sign (ε i)) (Degree2RademacherChaos.sign (ε j)))                     (Degree2RademacherChaos.sign (ε k)))                   (Degree2RademacherChaos.sign (ε l))))               0)",
-      "Degree2RademacherChaos.Internal.chaos2_sq_sign_offdiag": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (a b : Fin n),       Ne a b →         Eq           (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))             (Finset.univ.sum fun ε =>               instHMul.hMul (instHPow.hPow (Degree2RademacherChaos.chaos2 W ε) 2)                 (instHMul.hMul (Degree2RademacherChaos.sign (ε a)) (Degree2RademacherChaos.sign (ε b)))))           (instHMul.hMul 2 (Finset.univ.sum fun c => instHMul.hMul (W a c) (W c b)))",
-      "Degree2RademacherChaos.Internal.chaos2_sq_sign_pair": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (a b : Fin n),       Eq         (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))           (Finset.univ.sum fun ε =>             instHMul.hMul (instHPow.hPow (Degree2RademacherChaos.chaos2 W ε) 2)               (instHMul.hMul (Degree2RademacherChaos.sign (ε a)) (Degree2RademacherChaos.sign (ε b)))))         (ite (Eq a b)           (instHMul.hMul (1 / 2) (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2))           (instHMul.hMul 2 (Finset.univ.sum fun c => instHMul.hMul (W a c) (W c b))))",
-      "Degree2RademacherChaos.Internal.chaos2_term_mul": "∀ {n : Nat} (W : Fin n → Fin n → Real) (ε : Fin n → Bool) (i j k l : Fin n),   Eq     (instHMul.hMul       (ite (instLTFin.lt i j)         (instHMul.hMul (instHMul.hMul (W i j) (Degree2RademacherChaos.sign (ε i))) (Degree2RademacherChaos.sign (ε j)))         0)       (ite (instLTFin.lt k l)         (instHMul.hMul (instHMul.hMul (W k l) (Degree2RademacherChaos.sign (ε k))) (Degree2RademacherChaos.sign (ε l)))         0))     (ite (And (instLTFin.lt i j) (instLTFin.lt k l))       (instHMul.hMul (instHMul.hMul (W i j) (W k l))         (instHMul.hMul           (instHMul.hMul (instHMul.hMul (Degree2RademacherChaos.sign (ε i)) (Degree2RademacherChaos.sign (ε j)))             (Degree2RademacherChaos.sign (ε k)))           (Degree2RademacherChaos.sign (ε l))))       0)",
-      "Degree2RademacherChaos.Internal.cube_avg_one": "∀ (n : Nat), Eq (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n)) (Finset.univ.sum fun _ε => 1)) 1",
-      "Degree2RademacherChaos.Internal.cube_norm_succ": "∀ (n : Nat),   Eq (instHDiv.hDiv 1 (instHPow.hPow 2 (instHAdd.hAdd n 1)))     (instHMul.hMul (1 / 2) (instHDiv.hDiv 1 (instHPow.hPow 2 n)))",
-      "Degree2RademacherChaos.Internal.cube_sum_cons": "∀ {n : Nat} (g : (Fin (instHAdd.hAdd n 1) → Bool) → Real),   Eq (Finset.univ.sum fun ε => g ε)     (instHAdd.hAdd (Finset.univ.sum fun ε => g (Fin.cons Bool.true ε))       (Finset.univ.sum fun ε => g (Fin.cons Bool.false ε)))",
-      "Degree2RademacherChaos.Internal.cube_sum_succ": "∀ {n : Nat} (g : (Fin (instHAdd.hAdd n 1) → Bool) → Real),   Eq (Finset.univ.sum fun ε => g ε)     (instHAdd.hAdd (Finset.univ.sum fun ε => g (Fin.cons Bool.true ε))       (Finset.univ.sum fun ε => g (Fin.cons Bool.false ε)))",
-      "Degree2RademacherChaos.Internal.dropW_hollowSym": "∀ {n : Nat} {W : Fin n → Fin n → Real},   Degree2RademacherChaos.IsHollowSym W →     ∀ (a : Fin n), Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.Internal.dropW a W)",
-      "Degree2RademacherChaos.Internal.flipAt_flipAt": "∀ {n : Nat} (p : Fin n) (ε : Fin n → Bool),   Eq (Degree2RademacherChaos.Internal.flipAt p (Degree2RademacherChaos.Internal.flipAt p ε)) ε",
-      "Degree2RademacherChaos.Internal.hollow_four_index_sos_bound": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Real.instLE.le       (instHAdd.hAdd         (Finset.univ.sum fun i =>           Finset.univ.sum fun k =>             ite (Eq i k) 0 (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2))         (instHMul.hMul 3 (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)))       (instHAdd.hAdd (instHPow.hPow (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)         (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4))",
-      "Degree2RademacherChaos.Internal.hollow_moment2_eq": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Degree2RademacherChaos.moment2 W)       (instHMul.hMul (1 / 2) (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2))",
-      "Degree2RademacherChaos.Internal.hollow_moment4_eq": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Degree2RademacherChaos.moment4 W)       (instHAdd.hAdd         (instHAdd.hAdd           (instHMul.hMul (3 / 4)             (instHPow.hPow (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2))           (instHMul.hMul 2 (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4)))         (instHMul.hMul 3           (instHSub.hSub             (Finset.univ.sum fun i =>               Finset.univ.sum fun k =>                 ite (Eq i k) 0 (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2))             (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2))))",
-      "Degree2RademacherChaos.Internal.hollow_offdiag_cauchy_schwarz": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (W : Fin n → Fin n → Real),       Degree2RademacherChaos.IsHollowSym W →         Real.instLE.le           (Finset.univ.sum fun i =>             Finset.univ.sum fun k =>               ite (Eq i k) 0 (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2))           (instHMul.hMul (instHSub.hSub n.cast 2)             (instHSub.hSub (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)               (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4)))",
-      "Degree2RademacherChaos.Internal.hollow_pair_cauchy_schwarz": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (i k : Fin n),       Ne i k →         Real.instLE.le (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2)           (instHMul.hMul (instHSub.hSub (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) (instHPow.hPow (W i k) 2))             (instHSub.hSub (Finset.univ.sum fun j => instHPow.hPow (W k j) 2) (instHPow.hPow (W i k) 2)))",
-      "Degree2RademacherChaos.Internal.hollow_quartic_cauchy_schwarz": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Real.instLE.le (instHPow.hPow (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)       (instHMul.hMul (instHMul.hMul n.cast (instHSub.hSub n.cast 1))         (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4))",
-      "Degree2RademacherChaos.Internal.hollow_sum_sq_eq_two_upper": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2)       (instHMul.hMul 2         (Finset.univ.sum fun i => Finset.univ.sum fun j => ite (instLTFin.lt i j) (instHPow.hPow (W i j) 2) 0))",
-      "Degree2RademacherChaos.Internal.hollow_sum_sq_mul_col": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq       (Finset.univ.sum fun i =>         Finset.univ.sum fun k =>           instHMul.hMul (instHPow.hPow (W i k) 2) (Finset.univ.sum fun j => instHPow.hPow (W k j) 2))       (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)",
-      "Degree2RademacherChaos.Internal.hollow_sum_sq_mul_row": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Eq     (Finset.univ.sum fun i =>       Finset.univ.sum fun k =>         instHMul.hMul (instHPow.hPow (W i k) 2) (Finset.univ.sum fun j => instHPow.hPow (W i j) 2))     (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)",
-      "Degree2RademacherChaos.Internal.linForm_cons": "∀ {n : Nat} (v : Fin (instHAdd.hAdd n 1) → Real) (b : Bool) (ε : Fin n → Bool),   Eq (Degree2RademacherChaos.Internal.linForm v (Fin.cons b ε))     (instHAdd.hAdd (instHMul.hMul (v 0) (Degree2RademacherChaos.sign b))       (Degree2RademacherChaos.Internal.linForm (fun i => v i.succ) ε))",
-      "Degree2RademacherChaos.Internal.linForm_flip_of_zero": "∀ {n : Nat} (v : Fin n → Real) (a : Fin n),   Eq (v a) 0 →     ∀ (ε : Fin n → Bool),       Eq (Degree2RademacherChaos.Internal.linForm v (Degree2RademacherChaos.Internal.flipAt a ε))         (Degree2RademacherChaos.Internal.linForm v ε)",
-      "Degree2RademacherChaos.Internal.linForm_moment4": "∀ {n : Nat} (v : Fin n → Real),   Eq     (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))       (Finset.univ.sum fun ε => instHPow.hPow (Degree2RademacherChaos.Internal.linForm v ε) 4))     (instHSub.hSub (instHMul.hMul 3 (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (v a) 2) 2))       (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (v a) 4)))",
-      "Degree2RademacherChaos.Internal.linForm_moments": "∀ (n : Nat) (v : Fin n → Real),   And     (Eq       (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))         (Finset.univ.sum fun ε => instHPow.hPow (Degree2RademacherChaos.Internal.linForm v ε) 2))       (Finset.univ.sum fun a => instHPow.hPow (v a) 2))     (Eq       (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))         (Finset.univ.sum fun ε => instHPow.hPow (Degree2RademacherChaos.Internal.linForm v ε) 4))       (instHSub.hSub (instHMul.hMul 3 (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (v a) 2) 2))         (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (v a) 4))))",
-      "Degree2RademacherChaos.Internal.linSum_cons": "∀ {n : Nat} (v : Fin (instHAdd.hAdd n 1) → Real) (b : Bool) (ε : Fin n → Bool),   Eq (Finset.univ.sum fun i => instHMul.hMul (v i) (Degree2RademacherChaos.sign (Fin.cons b ε i)))     (instHAdd.hAdd (instHMul.hMul (v 0) (Degree2RademacherChaos.sign b))       (Finset.univ.sum fun i => instHMul.hMul (v i.succ) (Degree2RademacherChaos.sign (ε i))))",
-      "Degree2RademacherChaos.Internal.linSum_moment2": "∀ {n : Nat} (v : Fin n → Real),   Eq     (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))       (Finset.univ.sum fun ε =>         instHPow.hPow (Finset.univ.sum fun i => instHMul.hMul (v i) (Degree2RademacherChaos.sign (ε i))) 2))     (Finset.univ.sum fun a => instHPow.hPow (v a) 2)",
-      "Degree2RademacherChaos.Internal.linSum_moment4": "∀ {n : Nat} (v : Fin n → Real),   Eq     (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))       (Finset.univ.sum fun ε =>         instHPow.hPow (Finset.univ.sum fun i => instHMul.hMul (v i) (Degree2RademacherChaos.sign (ε i))) 4))     (instHSub.hSub (instHMul.hMul 3 (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (v a) 2) 2))       (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (v a) 4)))",
-      "Degree2RademacherChaos.Internal.linSum_moments": "∀ (n : Nat) (v : Fin n → Real),   And     (Eq       (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))         (Finset.univ.sum fun ε =>           instHPow.hPow (Finset.univ.sum fun i => instHMul.hMul (v i) (Degree2RademacherChaos.sign (ε i))) 2))       (Finset.univ.sum fun a => instHPow.hPow (v a) 2))     (Eq       (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))         (Finset.univ.sum fun ε =>           instHPow.hPow (Finset.univ.sum fun i => instHMul.hMul (v i) (Degree2RademacherChaos.sign (ε i))) 4))       (instHSub.hSub (instHMul.hMul 3 (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (v a) 2) 2))         (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (v a) 4))))",
-      "Degree2RademacherChaos.Internal.moment2_eq": "∀ {n : Nat} (W : Fin n → Fin n → Real),   Eq (Degree2RademacherChaos.moment2 W)     (Finset.univ.sum fun i => Finset.univ.sum fun j => ite (instLTFin.lt i j) (instHPow.hPow (W i j) 2) 0)",
-      "Degree2RademacherChaos.Internal.moment4_eq_m4form": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Degree2RademacherChaos.moment4 W) (Degree2RademacherChaos.Internal.m4form W)",
-      "Degree2RademacherChaos.Internal.offdiag_pair_cs": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (i k : Fin n),       Ne i k →         Real.instLE.le (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2)           (instHMul.hMul (instHSub.hSub n.cast 2)             (Finset.univ.sum fun j => instHMul.hMul (instHPow.hPow (W i j) 2) (instHPow.hPow (W j k) 2)))",
-      "Degree2RademacherChaos.Internal.offdiag_shift_sq": "∀ {n : Nat} (v : Fin n → Real) (M : Fin n → Fin n → Real),   Eq     (Finset.univ.sum fun i =>       Finset.univ.sum fun k => ite (Eq i k) 0 (instHPow.hPow (instHAdd.hAdd (instHMul.hMul (v i) (v k)) (M i k)) 2))     (instHSub.hSub       (instHAdd.hAdd         (instHAdd.hAdd (Finset.univ.sum fun i => Finset.univ.sum fun k => ite (Eq i k) 0 (instHPow.hPow (M i k) 2))           (instHMul.hMul 2             (Finset.univ.sum fun i =>               Finset.univ.sum fun k => ite (Eq i k) 0 (instHMul.hMul (instHMul.hMul (v i) (v k)) (M i k)))))         (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (v a) 2) 2))       (Finset.univ.sum fun a => instHPow.hPow (v a) 4))",
-      "Degree2RademacherChaos.Internal.offdiag_sq_sum": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq       (Finset.univ.sum fun i =>         Finset.univ.sum fun k =>           ite (Eq i k) 0 (Finset.univ.sum fun j => instHMul.hMul (instHPow.hPow (W i j) 2) (instHPow.hPow (W j k) 2)))       (instHSub.hSub (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)         (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4))",
-      "Degree2RademacherChaos.Internal.offdiag_sum_succ": "∀ {n : Nat} (M : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Eq (Finset.univ.sum fun i => Finset.univ.sum fun k => ite (Eq i k) 0 (instHPow.hPow (M i k) 2))     (instHAdd.hAdd       (instHAdd.hAdd (Finset.univ.sum fun k => instHPow.hPow (M 0 k.succ) 2)         (Finset.univ.sum fun i => instHPow.hPow (M i.succ 0) 2))       (Finset.univ.sum fun i => Finset.univ.sum fun k => ite (Eq i k) 0 (instHPow.hPow (M i.succ k.succ) 2)))",
-      "Degree2RademacherChaos.Internal.peel_D": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) 2)       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd             (Finset.univ.sum fun i =>               instHPow.hPow (Finset.univ.sum fun j => instHPow.hPow (Degree2RademacherChaos.Internal.peelW W i j) 2) 2)             (instHMul.hMul 2               (Finset.univ.sum fun a =>                 instHMul.hMul (instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2)                   (Finset.univ.sum fun j => instHPow.hPow (Degree2RademacherChaos.Internal.peelW W a j) 2))))           (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2) 2))         (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 4))",
-      "Degree2RademacherChaos.Internal.peel_O": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq       (Finset.univ.sum fun i =>         Finset.univ.sum fun k =>           ite (Eq i k) 0 (instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (W j k)) 2))       (instHSub.hSub         (instHAdd.hAdd           (instHAdd.hAdd             (instHAdd.hAdd               (Finset.univ.sum fun i =>                 Finset.univ.sum fun k =>                   ite (Eq i k) 0                     (instHPow.hPow                       (Finset.univ.sum fun j =>                         instHMul.hMul (Degree2RademacherChaos.Internal.peelW W i j)                           (Degree2RademacherChaos.Internal.peelW W j k))                       2))               (instHMul.hMul 2                 (Finset.univ.sum fun i =>                   instHPow.hPow                     (Finset.univ.sum fun j =>                       instHMul.hMul (Degree2RademacherChaos.Internal.peelW W i j)                         (Degree2RademacherChaos.Internal.peelV W j))                     2)))             (instHMul.hMul 2               (Finset.univ.sum fun a =>                 Finset.univ.sum fun b =>                   ite (Eq a b) 0                     (instHMul.hMul                       (instHMul.hMul (Degree2RademacherChaos.Internal.peelV W a)                         (Degree2RademacherChaos.Internal.peelV W b))                       (Finset.univ.sum fun c =>                         instHMul.hMul (Degree2RademacherChaos.Internal.peelW W a c)                           (Degree2RademacherChaos.Internal.peelW W c b))))))           (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2) 2))         (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 4))",
-      "Degree2RademacherChaos.Internal.peel_Q": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 4)       (instHAdd.hAdd         (Finset.univ.sum fun i =>           Finset.univ.sum fun j => instHPow.hPow (Degree2RademacherChaos.Internal.peelW W i j) 4)         (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 4)))",
-      "Degree2RademacherChaos.Internal.peel_mixed_moment": "∀ (n : Nat) (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (v : Fin n → Real),       Eq         (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))           (Finset.univ.sum fun ε =>             instHMul.hMul (instHPow.hPow (Degree2RademacherChaos.chaos2 W ε) 2)               (instHPow.hPow (Degree2RademacherChaos.Internal.linForm v ε) 2)))         (instHAdd.hAdd           (instHMul.hMul             (instHMul.hMul (1 / 2) (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2))             (Finset.univ.sum fun a => instHPow.hPow (v a) 2))           (instHMul.hMul 2             (Finset.univ.sum fun a =>               Finset.univ.sum fun b =>                 ite (Eq a b) 0                   (instHMul.hMul (instHMul.hMul (v a) (v b))                     (Finset.univ.sum fun c => instHMul.hMul (W a c) (W c b))))))",
-      "Degree2RademacherChaos.Internal.peel_moment4": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Eq (Degree2RademacherChaos.moment4 W)     (instHAdd.hAdd       (instHAdd.hAdd (Degree2RademacherChaos.moment4 (Degree2RademacherChaos.Internal.peelW W))         (instHMul.hMul 6           (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))             (Finset.univ.sum fun ε =>               instHMul.hMul                 (instHPow.hPow (Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.peelW W) ε) 2)                 (instHPow.hPow (Degree2RademacherChaos.Internal.linForm (Degree2RademacherChaos.Internal.peelV W) ε)                   2)))))       (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 2 n))         (Finset.univ.sum fun ε =>           instHPow.hPow (Degree2RademacherChaos.Internal.linForm (Degree2RademacherChaos.Internal.peelV W) ε) 4)))",
-      "Degree2RademacherChaos.Internal.peel_recombine": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Degree2RademacherChaos.Internal.m4form W)       (instHAdd.hAdd         (instHAdd.hAdd (Degree2RademacherChaos.Internal.m4form (Degree2RademacherChaos.Internal.peelW W))           (instHMul.hMul 6             (instHAdd.hAdd               (instHMul.hMul                 (instHMul.hMul (1 / 2)                   (Finset.univ.sum fun i =>                     Finset.univ.sum fun j => instHPow.hPow (Degree2RademacherChaos.Internal.peelW W i j) 2))                 (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2))               (instHMul.hMul 2                 (Finset.univ.sum fun a =>                   Finset.univ.sum fun b =>                     ite (Eq a b) 0                       (instHMul.hMul                         (instHMul.hMul (Degree2RademacherChaos.Internal.peelV W a)                           (Degree2RademacherChaos.Internal.peelV W b))                         (Finset.univ.sum fun c =>                           instHMul.hMul (Degree2RademacherChaos.Internal.peelW W a c)                             (Degree2RademacherChaos.Internal.peelW W c b))))))))         (instHSub.hSub           (instHMul.hMul 3             (instHPow.hPow (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2) 2))           (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 4))))",
-      "Degree2RademacherChaos.Internal.peel_t": "∀ {n : Nat} (W : Fin (instHAdd.hAdd n 1) → Fin (instHAdd.hAdd n 1) → Real),   Degree2RademacherChaos.IsHollowSym W →     Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => instHPow.hPow (W i j) 2)       (instHAdd.hAdd         (Finset.univ.sum fun i =>           Finset.univ.sum fun j => instHPow.hPow (Degree2RademacherChaos.Internal.peelW W i j) 2)         (instHMul.hMul 2 (Finset.univ.sum fun a => instHPow.hPow (Degree2RademacherChaos.Internal.peelV W a) 2)))",
-      "Degree2RademacherChaos.Internal.sign_flipAt": "∀ {n : Nat} (p x : Fin n) (ε : Fin n → Bool),   Eq (Degree2RademacherChaos.sign (Degree2RademacherChaos.Internal.flipAt p ε x))     (ite (Eq x p) (Real.instNeg.neg (Degree2RademacherChaos.sign (ε x))) (Degree2RademacherChaos.sign (ε x)))",
-      "Degree2RademacherChaos.Internal.sum_eq_zero_of_flip_neg": "∀ {n : Nat} (p : Fin n) (F : (Fin n → Bool) → Real),   (∀ (ε : Fin n → Bool), Eq (F (Degree2RademacherChaos.Internal.flipAt p ε)) (Real.instNeg.neg (F ε))) →     Eq (Finset.univ.sum fun ε => F ε) 0",
-      "Degree2RademacherChaos.Internal.sum_sign_four": "∀ {n : Nat} (i j k l : Fin n),   instLTFin.lt i j →     instLTFin.lt k l →       Eq         (Finset.univ.sum fun ε =>           instHMul.hMul             (instHMul.hMul (instHMul.hMul (Degree2RademacherChaos.sign (ε i)) (Degree2RademacherChaos.sign (ε j)))               (Degree2RademacherChaos.sign (ε k)))             (Degree2RademacherChaos.sign (ε l)))         (ite (And (Eq i k) (Eq j l)) (instHPow.hPow 2 n) 0)",
-      "Degree2RademacherChaos.Internal.sum_sq_erase_eq": "∀ (n : Nat) (W : Fin n → Fin n → Real) (i k : Fin n),   Eq (Finset.univ.sum fun j => instHPow.hPow (ite (Eq j k) 0 (W i j)) 2)     (instHSub.hSub (Finset.univ.sum fun j => instHPow.hPow (W i j) 2) (instHPow.hPow (W i k) 2))",
-      "Degree2RademacherChaos.Internal.sym_mulVec_sq_sum": "∀ {n : Nat} (W : Fin n → Fin n → Real),   Degree2RademacherChaos.IsHollowSym W →     ∀ (v : Fin n → Real),       Eq (Finset.univ.sum fun i => instHPow.hPow (Finset.univ.sum fun j => instHMul.hMul (W i j) (v j)) 2)         (instHAdd.hAdd           (Finset.univ.sum fun a =>             instHMul.hMul (instHPow.hPow (v a) 2) (Finset.univ.sum fun j => instHPow.hPow (W a j) 2))           (Finset.univ.sum fun a =>             Finset.univ.sum fun b =>               ite (Eq a b) 0                 (instHMul.hMul (instHMul.hMul (v a) (v b)) (Finset.univ.sum fun c => instHMul.hMul (W a c) (W c b)))))"
-    },
-    "trusted_definition_surface": [
-      "Degree2RademacherChaos.Internal.dropW (Degree2RademacherChaos.Main)",
-      "Degree2RademacherChaos.Internal.flipAt (Degree2RademacherChaos.CubeOrthogonality)",
-      "Degree2RademacherChaos.Internal.linForm (Degree2RademacherChaos.Main)",
-      "Degree2RademacherChaos.Internal.m4form (Degree2RademacherChaos.Main)",
-      "Degree2RademacherChaos.Internal.m4form._proof_1 (Degree2RademacherChaos.Main)",
-      "Degree2RademacherChaos.Internal.m4form._proof_2 (Degree2RademacherChaos.Main)",
-      "Degree2RademacherChaos.Internal.m4form._proof_3 (Degree2RademacherChaos.Main)",
-      "Degree2RademacherChaos.Internal.peelV (Degree2RademacherChaos.Main)",
-      "Degree2RademacherChaos.Internal.peelV._proof_1 (Degree2RademacherChaos.Main)",
-      "Degree2RademacherChaos.Internal.peelW (Degree2RademacherChaos.Main)"
-    ],
-    "custom_definition_count": 10,
-    "spec_comparator_checked": 12,
-    "spec_mismatches": []
-  },
-  "kernel_fidelity": {
-    "ok": true,
-    "errors": [],
-    "spec_module": "Challenge",
-    "statements": {
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": "∀ (n : ℕ), 2 ≤ n → ∀ (W : Fin n → Fin n → ℝ), Degree2RademacherChaos.IsHollowSym W → ↑n * (↑n - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * ↑n ^ 2 - 63 * ↑n + 68) * Degree2RademacherChaos.moment2 W ^ 2",
-      "Degree2RademacherChaos.complete_graph_sharp_all_n": "∀ (n : ℕ), 2 ≤ n → Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.completeW n) ∧ ↑n * (↑n - 1) * Degree2RademacherChaos.moment4 (Degree2RademacherChaos.completeW n) = (15 * ↑n ^ 2 - 63 * ↑n + 68) * Degree2RademacherChaos.moment2 (Degree2RademacherChaos.completeW n) ^ 2",
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": "∀ (W : Fin 2 → Fin 2 → ℝ), Degree2RademacherChaos.IsHollowSym W → 2 * (2 - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * 2 ^ 2 - 63 * 2 + 68) * Degree2RademacherChaos.moment2 W ^ 2",
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": "∀ (W : Fin 3 → Fin 3 → ℝ), Degree2RademacherChaos.IsHollowSym W → 3 * (3 - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * 3 ^ 2 - 63 * 3 + 68) * Degree2RademacherChaos.moment2 W ^ 2",
-      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": "∀ (n : ℕ), 3 ≤ n → (15 * ↑n ^ 2 - 63 * ↑n + 68) / (↑n * (↑n - 1)) < (15 * ↑n ^ 2 - 39 * ↑n + 36) / (↑n * (↑n - 1))",
-      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": "∃ (W : Fin 4 → Fin 4 → ℝ), Degree2RademacherChaos.IsHollowSym W ∧ (∑ i : Fin 4, ∑ j : Fin 4, if i < j then W i j ^ 2 else 0) = 2 ∧ (6 * ∑ j : Fin 4, (∑ i : Fin 4, W i j ^ 2) ^ 2 - 4 * ∑ i : Fin 4, ∑ j : Fin 4, if i < j then W i j ^ 4 else 0) < (24 * 4 - 32) / (4 * 3) * (∑ i : Fin 4, ∑ j : Fin 4, if i < j then W i j ^ 2 else 0) ^ 2"
-    },
-    "statement_sha256": {
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": "b197aa6a1aea3b294716b22ca21a6d8bebed3b2dcc5c3d33e29f7748e0b71de2",
-      "Degree2RademacherChaos.complete_graph_sharp_all_n": "770de040ae81f9906529f18b9c74de90e6c3dda27d7bf08c56f51a165c985fa6",
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": "e65dad1eea0d46b196551d4c382c0a86a652ff64d94c0fffbd3afaf4584b1bc0",
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": "d653f839e9ecc19994d15687e563f7665fc4526b512c795029aacc570b6b161d",
-      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": "9cceb98cbe8d84886c6a7dd73017268ff2d5afded139577bc4fe4053a416dcdb",
-      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": "3f0f6f323274fecee7137a3e18a978cbc635545c0c2a39479ad13b84e78034d3"
-    },
-    "binders": {
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": 4,
-      "Degree2RademacherChaos.complete_graph_sharp_all_n": 2,
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": 2,
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": 2,
-      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": 2,
-      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": 0
-    },
-    "witness_coverage": {
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": "required",
-      "Degree2RademacherChaos.complete_graph_sharp_all_n": "required",
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": "required",
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": "required",
-      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": "required",
-      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": "inapplicable"
-    },
-    "nonvacuity": {
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": "∃ (n : ℕ) (_ : 2 ≤ n) (W : Fin n → Fin n → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True",
-      "Degree2RademacherChaos.complete_graph_sharp_all_n": "∃ (n : ℕ) (_ : 2 ≤ n), True",
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": "∃ (W : Fin 2 → Fin 2 → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True",
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": "∃ (W : Fin 3 → Fin 3 → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True",
-      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": "∃ (n : ℕ) (_ : 3 ≤ n), True",
-      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": "True"
-    },
-    "witnesses": {
-      "Degree2RademacherChaos.complete_graph_sharp_all_n": [
-        "Degree2RademacherChaos.Sanity.complete_graph_sharp_all_n_nonvacuous"
-      ],
-      "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4": [],
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le": [
-        "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_le_nonvacuous"
-      ],
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2": [
-        "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n2_nonvacuous"
-      ],
-      "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3": [
-        "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n3_nonvacuous"
-      ],
-      "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3": [
-        "Degree2RademacherChaos.Sanity.gaussian_chaos_exceeds_all_n_ge_3_nonvacuous"
-      ]
-    },
-    "surface": [
-      "Degree2RademacherChaos.moment2",
-      "Degree2RademacherChaos.chaos2",
-      "Degree2RademacherChaos.sign",
-      "Degree2RademacherChaos.moment4",
-      "Degree2RademacherChaos.IsHollowSym",
-      "Degree2RademacherChaos.completeW"
-    ],
-    "domain_model_surface": [
-      "Degree2RademacherChaos.moment2",
-      "Degree2RademacherChaos.chaos2",
-      "Degree2RademacherChaos.sign",
-      "Degree2RademacherChaos.moment4",
-      "Degree2RademacherChaos.IsHollowSym",
-      "Degree2RademacherChaos.completeW"
-    ],
-    "footguns": [
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "Degree2RademacherChaos.moment2",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "Degree2RademacherChaos.moment4",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      }
-    ],
-    "orphan_instances": [],
-    "sanity_theorems": [
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "Degree2RademacherChaos.Sanity.complete_graph_sharp_all_n_nonvacuous",
-        "statement": "∃ (n : ℕ) (_ : 2 ≤ n), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "Degree2RademacherChaos.IsHollowSym"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n3_nonvacuous",
-        "statement": "∃ (W : Fin 3 → Fin 3 → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "Degree2RademacherChaos.IsHollowSym",
-          "Degree2RademacherChaos.completeW"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.isHollowSym_pos",
-        "statement": "Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.completeW 2)"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "Degree2RademacherChaos.IsHollowSym"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.isHollowSym_neg",
-        "statement": "¬Degree2RademacherChaos.IsHollowSym fun (x x_1 : Fin 2) => 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "Degree2RademacherChaos.moment4",
-          "Degree2RademacherChaos.completeW"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.moment4_pos",
-        "statement": "Degree2RademacherChaos.moment4 (Degree2RademacherChaos.completeW 2) = 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "Degree2RademacherChaos.chaos2",
-          "Degree2RademacherChaos.completeW"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.chaos2_pos",
-        "statement": "(Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.completeW 2) fun (x : Fin 2) => true) = 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "Degree2RademacherChaos.moment2",
-          "Degree2RademacherChaos.completeW"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.moment2_pos",
-        "statement": "Degree2RademacherChaos.moment2 (Degree2RademacherChaos.completeW 2) = 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "Degree2RademacherChaos.completeW"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.completeW_pos",
-        "statement": "Degree2RademacherChaos.completeW 2 0 1 = 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "Degree2RademacherChaos.completeW"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.completeW_neg",
-        "statement": "Degree2RademacherChaos.completeW 2 0 0 ≠ 1"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "Degree2RademacherChaos.Sanity.gaussian_chaos_exceeds_all_n_ge_3_nonvacuous",
-        "statement": "∃ (n : ℕ) (_ : 3 ≤ n), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "Degree2RademacherChaos.moment2",
-          "Degree2RademacherChaos.completeW"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.moment2_neg",
-        "statement": "Degree2RademacherChaos.moment2 (Degree2RademacherChaos.completeW 2) ≠ 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "Degree2RademacherChaos.moment4",
-          "Degree2RademacherChaos.completeW"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.moment4_neg",
-        "statement": "Degree2RademacherChaos.moment4 (Degree2RademacherChaos.completeW 2) ≠ 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "Degree2RademacherChaos.sign"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.sign_pos",
-        "statement": "Degree2RademacherChaos.sign true = 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "Degree2RademacherChaos.sign"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.sign_neg",
-        "statement": "Degree2RademacherChaos.sign false ≠ 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "Degree2RademacherChaos.IsHollowSym"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n2_nonvacuous",
-        "statement": "∃ (W : Fin 2 → Fin 2 → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "Degree2RademacherChaos.IsHollowSym"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_le_nonvacuous",
-        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (W : Fin n → Fin n → ℝ) (_ : Degree2RademacherChaos.IsHollowSym W), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "Degree2RademacherChaos.chaos2",
-          "Degree2RademacherChaos.completeW"
-        ],
-        "name": "Degree2RademacherChaos.Sanity.chaos2_neg",
-        "statement": "(Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.completeW 2) fun (i : Fin 2) => i == 0) ≠ 1"
-      }
-    ],
-    "definition_tests": {
-      "affirmative": [
-        "Degree2RademacherChaos.Sanity.chaos2_pos",
-        "Degree2RademacherChaos.Sanity.completeW_pos",
-        "Degree2RademacherChaos.Sanity.isHollowSym_pos",
-        "Degree2RademacherChaos.Sanity.moment2_pos",
-        "Degree2RademacherChaos.Sanity.moment4_pos",
-        "Degree2RademacherChaos.Sanity.sign_pos"
-      ],
-      "negative": [
-        "Degree2RademacherChaos.Sanity.chaos2_neg",
-        "Degree2RademacherChaos.Sanity.completeW_neg",
-        "Degree2RademacherChaos.Sanity.isHollowSym_neg",
-        "Degree2RademacherChaos.Sanity.moment2_neg",
-        "Degree2RademacherChaos.Sanity.moment4_neg",
-        "Degree2RademacherChaos.Sanity.sign_neg"
-      ]
-    }
   },
   "reader_copy_rewrites": {
     "lake-manifest.json": {

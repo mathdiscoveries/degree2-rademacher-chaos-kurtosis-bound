@@ -17,7 +17,7 @@ public import Mathlib.Tactic.Ring
 
 Establishes the row-erased pairwise Cauchy-Schwarz bound
 `(W²)ᵢₖ² ≤ (dᵢ - Wᵢₖ²)(dₖ - Wᵢₖ²)` and sums over `i ≠ k` to obtain
-`O + 3 D ≤ t² + Q` with equality on `J_n - I_n`.
+`O + 3 D ≤ t² + Q`.
 -/
 
 @[expose] public section
@@ -81,7 +81,7 @@ theorem hollow_sum_sq_mul_row (n : ℕ) (W : Fin n → Fin n → ℝ) :
   rw [← Finset.sum_mul, sq]
 
 /-- Four-index inequality: `O + 3D ≤ t² + Q` for hollow
-symmetric `W`; equality on `J_n - I_n`. -/
+symmetric `W`. -/
 theorem hollow_four_index_sos_bound (n : ℕ) (W : Fin n → Fin n → ℝ)
     (hW : IsHollowSym W) :
     (∑ i : Fin n, ∑ k : Fin n, if i = k then 0 else (∑ j : Fin n, W i j * W j k) ^ 2)

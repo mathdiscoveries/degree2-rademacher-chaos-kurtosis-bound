@@ -226,8 +226,8 @@ lemma chaos2_split_vertex {n : ℕ} (W : Fin n → Fin n → ℝ) (hW : IsHollow
   rw [hB, hC, Finset.mul_sum, ← Finset.sum_congr rfl fun c _ => hD c, Finset.sum_add_distrib]
   ring
 
--- Proof idea: expand `chaos2 V` and swap the cube sum inside; for `c < b` ledger
---   `M001.sum_sign_four i j c b` leaves only `(i, j) = (c, b)`; `b < c` by symmetry of `V`;
+-- Proof idea: expand `chaos2 V` and swap the cube sum inside; for `i < j` and `c < b`,
+--   `Internal.sum_sign_four i j c b` leaves only `(i, j) = (c, b)`; `b < c` by symmetry of `V`;
 --   `c = b` gives `∑_ε s_i s_j s_c² = 0` by flipping coordinate `i` (`sum_eq_zero_of_flip_neg`).
 -- Strictly easier than target because: orthogonality of degree-2 characters, an identity.
 /-- `E[f_V s_c s_b] = [c ≠ b] V_cb`. -/
@@ -541,7 +541,8 @@ lemma sym_mulVec_sq_sum {n : ℕ} (W : Fin n → Fin n → ℝ) (hW : IsHollowSy
   rw [h2, Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => hpt a b]
   simp only [Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true]
 
-/-- Recombination of the peeled invariants (pure `ring` after the four peel identities). -/
+/-- Recombination of the peeled invariants (the four peel identities, then
+`sym_mulVec_sq_sum`, then `ring`). -/
 lemma peel_recombine {n : ℕ} (W : Fin (n + 1) → Fin (n + 1) → ℝ) (hW : IsHollowSym W) :
     m4form W = m4form (peelW W)
       + 6 * ((1 / 2) * (∑ i : Fin n, ∑ j : Fin n, peelW W i j ^ 2) * (∑ a : Fin n, peelV W a ^ 2)
@@ -605,7 +606,7 @@ lemma offdiag_pair_cs (n : ℕ) (W : Fin n → Fin n → ℝ) (hW : IsHollowSym 
   rw [h1, h2, h3] at hcs
   exact hcs
 
-/-- `∑_{i ≠ k} ∑_j W_ij² W_jk² = D - Q` (symmetry turns column sums into row sums; ledger `M002`). -/
+/-- `∑_{i ≠ k} ∑_j W_ij² W_jk² = D - Q` (symmetry turns column sums into row sums). -/
 lemma offdiag_sq_sum (n : ℕ) (W : Fin n → Fin n → ℝ) (hW : IsHollowSym W) :
     (∑ i : Fin n, ∑ k : Fin n, if i = k then 0 else ∑ j : Fin n, W i j ^ 2 * W j k ^ 2) =
       (∑ i : Fin n, (∑ j : Fin n, W i j ^ 2) ^ 2) - ∑ i : Fin n, ∑ j : Fin n, W i j ^ 4 := by
@@ -690,8 +691,9 @@ At `W = 0` both moments vanish and the quotient is undefined; the cross-multipli
 form above holds trivially.
 
 Equality holds universally for every `n ≥ 2` on the complete-graph uniform chaos `W = J_n - I_n`
-(`n = 2: 1`, `n = 3: 7/3`, `n = 4: 14/3`, `n = 5: 32/5`, ..., `→ 15`, proved below in
-`complete_graph_sharp_all_n`). Complete proofs are given below for `n = 2`
+(`n = 2: 1`, `n = 3: 7/3`, `n = 4: 14/3`, `n = 5: 32/5`, ..., `→ 15`, with the product equality
+proved in `Sharpness.lean` by `complete_graph_sharp_all_n`). Complete proofs are given in
+`Sharpness.lean` for `n = 2`
 (`degree2_rademacher_chaos_kurtosis_n2`) and `n = 3` (`degree2_rademacher_chaos_kurtosis_n3`).
 Informal context: this ceiling is below the Bonami–Beckner constant (`81`), the asymptotic
 Gaussian chaos value (`15`), and the finite-`n` value `(15 n² - 39 n + 36) / (n (n - 1))`, which
