@@ -1,4 +1,4 @@
-# Sharp `(15 n² - 63 n + 68) / (n (n - 1))` Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos, `n ≥ 2`
+# Sharp finite-dimensional kurtosis bound for degree-2 Rademacher chaos
 
 Standalone pure-kernel Lean 4 + Mathlib formalization (`Degree2RademacherChaos`) proving all `6` of `6` compared theorems unconditionally with zero `sorry` outside `Challenge.lean`, zero `native_decide`, and standard axioms `[propext, Classical.choice, Quot.sound]` only.
 

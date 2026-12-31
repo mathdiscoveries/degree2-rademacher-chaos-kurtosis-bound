@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this Lean 4 formalization using the metadata below. AI systems generated and checked the proof and formalization under human direction. No human mathematician has yet refereed the proof."
 type: software
-title: "Sharp (15n^2 - 63n + 68) / (n(n - 1)) Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos, n >= 2"
+title: "Sharp finite-dimensional kurtosis bound for degree-2 Rademacher chaos"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

@@ -1,6 +1,6 @@
 {
   "upload_type": "software",
-  "title": "Sharp (15n^2 - 63n + 68) / (n(n - 1)) Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos, n >= 2",
+  "title": "Sharp finite-dimensional kurtosis bound for degree-2 Rademacher chaos",
   "creators": [
     {
       "name": "Hughes, Tyler B.",
@@ -79,6 +79,11 @@
       "identifier": "https://doi.org/10.5802/aif.357",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://github.com/lluiseriksson/vector-tomaszewski-rademacher-chaos",
+      "relation": "references",
+      "resource_type": "software"
     }
   ]
 }
