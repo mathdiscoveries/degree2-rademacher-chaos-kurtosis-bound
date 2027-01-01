@@ -35,7 +35,7 @@ sources:
     location: "https://github.com/mathdiscoveries/degree2-rademacher-chaos-kurtosis-bound/blob/d89f52d0b40dc8bbbd858049043b57b271b1cfe9/paper/degree2-rademacher-chaos-kurtosis-bound-2026-12-23.pdf"
     relationship: formalizes
     author_endorsement: participated
-    note: "Edition of 2026-12-23, which credits Aaronson (2018) for the inequality. The location link is the exact PDF, fixed by commit. The DOI is the Zenodo series DOI, which always resolves to the latest archived version of this paper. Companion catalog record (https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Edition of 2026-12-23, which credits Aaronson (2018) for the inequality and prints the longer title Sharp (15n^2 - 63n + 68)/(n(n - 1)) Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos. A later edition prints the title given here. The location link is the exact PDF, fixed by commit. The DOI is the Zenodo series DOI, which always resolves to the latest archived version of this paper. Companion catalog record (https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Functions with large additive energy supported on a Hamming sphere"
     authors:
       - "James Aaronson"
@@ -64,7 +64,7 @@ sources:
     location: "https://arxiv.org/abs/1909.11929"
     relationship: background
     author_endorsement: not-contacted
-    note: "arXiv:1909.11929 (2019). Bounds for general p; records that Aaronson proved the conjecture for p = 4 and that the argument seems to extend to every even p (introduction read)."
+    note: "arXiv:1909.11929 (2019). Bounds for general p; records that Aaronson proved the conjecture for p = 4 and that the argument seems to extend to every even p (abstract and introduction read)."
   - title: "On the fourth moment condition for Rademacher chaos"
     authors:
       - "Christian Döbler"
@@ -134,7 +134,7 @@ sources:
     location: "https://github.com/lluiseriksson/vector-tomaszewski-rademacher-chaos"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "GitHub preprint and Lean 4 repository (December 2026). Theorem 1.4(a) gives an equivalent fourth-moment identity for degree-2 Rademacher chaos. This package proves that identity independently by vertex peeling (Degree2RademacherChaos.Internal.hollow_moment4_eq, S04 in the companion paper) and uses it in C01. Eriksson's dimension-free and spectral kurtosis ceiling < 15, without finite-n refinement, is additional background (paper.tex Theorem 1.4(a), label thm:main4, and VectorTomaszewski.lean checked)."
+    note: "GitHub preprint and Lean 4 repository (December 2026). Theorem 1.4(a) gives an equivalent fourth-moment identity for degree-2 Rademacher chaos. This package proves that identity independently by vertex peeling (Degree2RademacherChaos.Internal.hollow_moment4_eq, S04 in the companion paper) and uses it in C01. Eriksson's dimension-free and spectral kurtosis ceiling < 15, without finite-n refinement, is additional background (paper.tex Theorem 1.4(a), label thm:main4, and VectorTomaszewski.lean checked). The README of that repository calls the same result Theorem 4, and the companion paper cites it as Theorem 4(a)."
 
 related_formalizations:
   - id: "https://github.com/lluiseriksson/vector-tomaszewski-rademacher-chaos"
