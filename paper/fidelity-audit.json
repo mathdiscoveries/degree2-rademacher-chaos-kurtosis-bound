@@ -57,7 +57,7 @@
       },
       {
         "abstract_excerpt": "We give an elementary sum-of-squares proof.",
-        "source": "Companion paper, Section 1 and Section 3 (eq. (5) three-slack SOS identity and Lemmas 5-7)"
+        "source": "Companion paper, Section 1 and Section 3 (three-slack SOS identity, eq. (6), and Lemmas 11-13 in the edition of 2026-12-23; eq. (5) and Lemmas 5-7 in the first draft)"
       },
       {
         "abstract_excerpt": "Lean 4 proves $6$ of $6$ main results, unconditionally.",

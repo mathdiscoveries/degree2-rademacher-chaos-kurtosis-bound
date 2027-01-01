@@ -35,7 +35,7 @@ sources:
     location: "https://github.com/mathdiscoveries/degree2-rademacher-chaos-kurtosis-bound/blob/d89f52d0b40dc8bbbd858049043b57b271b1cfe9/paper/degree2-rademacher-chaos-kurtosis-bound-2026-12-23.pdf"
     relationship: formalizes
     author_endorsement: participated
-    note: "Edition of 2026-12-23, which credits Aaronson (2018) for the inequality and prints the longer title Sharp (15n^2 - 63n + 68)/(n(n - 1)) Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos. A later edition prints the title given here. The location link is the exact PDF, fixed by commit. The DOI is the Zenodo series DOI, which always resolves to the latest archived version of this paper. Companion catalog record (https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Edition of 2026-12-23, which credits Aaronson (2018) for the inequality and prints the longer title Sharp (15n^2 - 63n + 68)/(n(n - 1)) Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos. A later edition prints the title given here. The location link is the exact PDF, fixed by commit. C01, C02, C05 and C06 formalize its Theorems 1, 2, 5 and 6, and C03 and C04 its Propositions 3 and 4. The DOI is the Zenodo series DOI, which always resolves to the latest archived version of this paper. Companion catalog record (https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Functions with large additive energy supported on a Hamming sphere"
     authors:
       - "James Aaronson"
